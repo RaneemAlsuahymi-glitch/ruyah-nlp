@@ -14,7 +14,7 @@ Ruyah generates Arabic Social Stories in simplified Modern Standard Arabic with 
 | Path | Content |
 |---|---|
 | `Ruyah_tutorial.ipynb` | Step-by-step notebook: generation, review files, data exploration, evaluation, comparison, prototype assets |
-| `data/situations.csv` | The five social situations |
+| `data/situations.csv` | The six social situations |
 | `data/fewshot_example.json` | Our example story and questions for few-shot question generation |
 | `data/generated_stories.json`, `generated_questions.json`, `generated_answers.csv` | Gemini outputs before review |
 | `review/rater1_*.xlsx`, `review/rater2_*.xlsx` | Our ratings, revisions, and labels (stories, questions, answers) |
