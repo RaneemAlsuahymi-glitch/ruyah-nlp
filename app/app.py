@@ -47,7 +47,15 @@ def normalize(t):
     t = camel_norm(str(t)).replace("ـ", "")
     return re.sub(r"\s+", " ", re.sub(r"[^\w\s]", " ", t)).strip()
 
-vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4)).fit([normalize(o) for q in questions for o in q["options"]])
+# Same vocabulary as the evaluated model: option texts + the dev answers listed in summary.json
+_dev_ids = set(_summary.get("dev_answer_ids", []))
+_dev_texts = []
+if _dev_ids and (ROOT / "data/answers.csv").exists():
+    import csv
+    with open(ROOT / "data/answers.csv", encoding="utf-8") as f:
+        _dev_texts = [r["answer"] for r in csv.DictReader(f) if r["answer_id"] in _dev_ids]
+vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4)).fit(
+    [normalize(o) for q in questions for o in q["options"]] + [normalize(a) for a in _dev_texts])
 
 def method_simple(answer, options):
     n = normalize(answer)

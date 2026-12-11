@@ -22,7 +22,7 @@ Ruyah generates Arabic Social Stories in simplified Modern Standard Arabic with 
 | `data/gemini_predictions.csv` | Saved Gemini predictions for answer understanding |
 | `data/image_prompts.md` | Illustration prompt for every picture-book page |
 | `results/` | Tables, figures, and `summary.json` |
-| `app/` | Flask web prototype (`app.py`, `templates/index.html`, illustrations in `static/img/`, narration in `static/audio/`) |
+| `app/` | Flask web prototype (`app.py`, `templates/index.html`, illustrations in `static/img/`, narration in `static/audio/`; pages without a picture or audio fall back to the star mascot and the browser's speech synthesis) |
 | `paper/` | Paper source (ACL template). Compile `main.tex` with XeLaTeX (on Overleaf: Menu → Compiler → XeLaTeX) |
 
 ## Run the web prototype
@@ -30,7 +30,7 @@ Ruyah generates Arabic Social Stories in simplified Modern Standard Arabic with 
 pip install -r requirements.txt
 python app/app.py
 ```
-Open http://127.0.0.1:5000 in Google Chrome. Answering by voice uses Chrome's speech recognition and needs microphone permission. The prototype uses the answer-understanding method with the highest macro-F1 in `results/summary.json`; if that method is Gemini, set the `GEMINI_API_KEY` environment variable (without it, the prototype uses TF-IDF).
+Run the notebook first (or use the committed `data/` and `results/` files): the prototype reads `data/stories.json`, `data/questions.json`, and `results/summary.json`. Open http://127.0.0.1:5000 in Google Chrome. Answering by voice uses Chrome's speech recognition and needs microphone permission. The prototype uses the answer-understanding method selected on the development split in `results/summary.json`, with the same TF-IDF vocabulary and threshold as the notebook; if that method is Gemini, set the `GEMINI_API_KEY` environment variable (without it, the prototype uses TF-IDF).
 
 ## Data and ethics
 All stories, questions, and answers were generated with Gemini and reviewed by us, or written by us. No children's data were collected, and no children or specialists took part in the evaluation.

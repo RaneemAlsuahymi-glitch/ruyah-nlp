@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>رُؤية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#16152b;--purple:#7b6ff0;--purple-d:#5b4fd6;--lav:#d9d2f7;--lav-2:#e8e3fb;--lav-3:#f3f1fd;--peach:#fcc79a;--pink:#f5a3a8;--muted:#5f5a78;--line:#e3def5;--page:#e9ecf4}
+:root{--ink:#1f1b4d;--btn:#6c5ce7;--deep:#2a2466;--purple:#7b6ff0;--purple-d:#5b4fd6;--lav:#d9d2f7;--lav-2:#e8e3fb;--lav-3:#f3f1fd;--peach:#fcc79a;--pink:#f5a3a8;--muted:#5f5a78;--line:#e3def5;--page:#e9ecf4}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.7 Tajawal,system-ui,Tahoma,sans-serif}
 h1,h2,h3,p{margin:0}
@@ -42,11 +42,11 @@ button:disabled{opacity:.45;cursor:default}
 .onb .lead{margin-top:.5rem;color:var(--muted)}
 .dots{display:flex;gap:6px;margin:18px 0 16px}
 .dots i{width:8px;height:8px;border-radius:8px;background:#fff}
-.dots i.on{width:26px;background:var(--ink)}
+.dots i.on{width:26px;background:var(--btn)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px;border-radius:999px;background:#ffffff6b;border:1px solid #ffffffa8}
 .skip{background:transparent;border:1px solid #ffffffd0;min-width:96px}
 .go{display:inline-flex;align-items:center;gap:12px;padding:5px 18px 5px 5px;background:var(--peach)}
-.go .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff}
+.go .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--btn);color:#fff}
 .go .arr svg{width:18px;height:18px}
 
 /* ---------- home ---------- */
@@ -79,7 +79,7 @@ button:disabled{opacity:.45;cursor:default}
 .bigcard .copy p{margin-top:auto;font-size:.86rem;color:var(--muted);line-height:1.55;max-width:12rem}
 .bigcard .pic{flex:1;position:relative}
 .bigcard .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to left,#000 60%,transparent);mask-image:linear-gradient(to left,#000 60%,transparent)}
-.corner{position:absolute;z-index:2;left:12px;top:12px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+.corner{position:absolute;z-index:2;left:12px;top:12px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center}
 .corner svg{width:18px;height:18px}
 
 /* ---------- library ---------- */
@@ -88,7 +88,7 @@ button:disabled{opacity:.45;cursor:default}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:18px -20px 4px;padding:0 20px 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{min-height:44px;padding:.3rem 1.25rem;background:#fff;border:1px solid var(--line);font-weight:600;white-space:nowrap}
-.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips button.on{background:var(--btn);color:#fff;border-color:var(--btn)}
 .cards{display:grid;gap:14px;margin-top:14px}
 .scard{position:relative;border-radius:28px;min-height:168px;overflow:hidden;background:var(--tone);display:flex}
 .scard .copy{position:relative;z-index:1;flex:1.25;padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
@@ -101,7 +101,7 @@ button:disabled{opacity:.45;cursor:default}
 .scard .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to left,#000 58%,transparent);mask-image:linear-gradient(to left,#000 58%,transparent)}
 .ring{position:absolute;z-index:2;left:12px;top:12px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
   background:conic-gradient(var(--ink) calc(var(--p)*1%),#ffffffc0 0);direction:ltr}
-.ring span{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.86rem;font-weight:700}
+.ring span{width:44px;height:44px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:.86rem;font-weight:700}
 .done{font-size:.74rem;font-weight:700;color:var(--purple-d);background:#fff;border-radius:20px;padding:0 .55rem}
 
 /* ---------- reader & questions ---------- */
@@ -131,7 +131,7 @@ button:disabled{opacity:.45;cursor:default}
 .options button:disabled{opacity:.55}
 .options button.right{background:#e2f6ea;border-color:#45a974;opacity:1}
 .options button.picked{border-color:var(--purple);opacity:1}
-.mic{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff}
+.mic{display:inline-flex;align-items:center;gap:8px;background:var(--btn);color:#fff}
 .mic svg{width:20px;height:20px}
 .mic.on{background:#c8435a}
 .fb{display:flex;align-items:center;gap:12px;margin-top:12px;background:var(--lav-3);border-radius:20px;padding:8px 12px;font-weight:600}
@@ -141,7 +141,7 @@ button:disabled{opacity:.45;cursor:default}
 .result img{width:170px;display:block;margin:0 auto 6px}
 
 /* ---------- bottom bar ---------- */
-nav{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--ink);box-shadow:0 14px 30px #16152b40;z-index:5}
+nav{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--deep);box-shadow:0 14px 30px #2a246640;z-index:5}
 nav[hidden]{display:none}
 nav button{width:54px;height:54px;min-height:0;padding:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center}
 nav button.on{background:var(--peach);color:var(--ink)}
@@ -267,7 +267,7 @@ function drawCards(){
   const box=root.querySelector("#cards");box.innerHTML="";
   stories.forEach((s,i)=>{
     if(filter!=="all"&&s.setting!==filter)return;
-    const total=questions.filter(q=>q.story_id===s.id).length, score=load("score-"+s.id,null), read=load("read-"+s.id,false);
+    const total=Math.min(PER_VISIT,questions.filter(q=>q.story_id===s.id).length), score=load("score-"+s.id,null), read=load("read-"+s.id,false);
     const pct=score?Math.round(100*score.correct/score.total):0;
     const card=document.createElement("article");card.className="scard";card.style.setProperty("--tone",tones[i%tones.length]);
     card.innerHTML=`<div class="copy">${read?'<span class="done">★ قرأتها</span>':""}
@@ -302,10 +302,17 @@ function showPage(autoplay){
   if(autoplay)narrate(s.id,i,s.pages[i],listen);
 }
 
-/* ---------- 5. questions: all five questions of the story, in order ---------- */
+/* ---------- 5. questions: 3 of the story's 5 questions on each visit ---------- */
+const PER_VISIT=3;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function startQuiz(){
-  const list=questions.filter(q=>q.story_id===reading.story.id);
-  if(!list.length)return library();
+  const all=questions.filter(q=>q.story_id===reading.story.id);
+  if(!all.length)return library();
+  // questions not shown last time come first, so each visit brings different questions
+  const prev=new Set(load("lastq-"+reading.story.id,[]));
+  const pick=[...shuffle(all.filter(q=>!prev.has(q.qid))),...shuffle(all.filter(q=>prev.has(q.qid)))].slice(0,PER_VISIT);
+  const list=all.filter(q=>pick.includes(q));          // keep the story order
+  store("lastq-"+reading.story.id,list.map(q=>q.qid));
   quiz={list,index:0,correct:0,busy:false,answered:false};showQuestion();
 }
 function showQuestion(){

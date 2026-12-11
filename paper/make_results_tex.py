@@ -8,14 +8,14 @@ ROOT = Path(__file__).resolve().parent.parent
 S = json.load(open(ROOT / "results/summary.json", encoding="utf-8"))
 out = []
 def m(name, val): out.append(f"\\newcommand{{\\{name}}}{{{val}}}")
-f2 = lambda x: f"{x:.2f}"
+f2 = lambda x: "--" if x is None or x != x else f"{x:.2f}"   # "--": kappa undefined (one category only)
 
 comp = {r["method"]: r for r in S["answer_comparison"]}
 best = max(S["answer_comparison"], key=lambda r: r["macro_F1"])
 q = S["quality"]
 m("NTest", S["n_test"]); m("NTestMsa", S["n_test_msa"]); m("NTestDialect", S["n_test_dialect"])
 m("NStories", S["n_stories"]); m("NAnswers", S["n_answers"]); m("NQuestions", S["n_questions"]); m("Threshold", f2(S["tfidf_threshold"]))
-m("BestMethod", best["method"]); m("BestFone", f2(best["macro_F1"])); m("SimpleFone", f2(comp["Simple matching"]["macro_F1"]))
+m("BestMethod", best["method"]); m("SelectedMethod", S["selected_method"]); m("BestFone", f2(best["macro_F1"])); m("SimpleFone", f2(comp["Simple matching"]["macro_F1"]))
 m("StoryDescPct", f"{q['do_qualified_%']:.0f}"); m("StorySafePct", f"{q['ss_qualified_%']:.0f}"); m("StorySC", f"{q['sc_mean_1_5']:.1f}"); m("QAcceptPct", f"{q['acceptable_%']:.0f}")
 m("AvgSentences", f"{S['story_stats']['sentences']:.1f}"); m("AvgWordsPerSentence", f"{S['story_stats']['words_per_sentence']:.1f}")
 m("NDialect", S["answers_by_variety"].get("dialect", 0)); m("NMsa", S["answers_by_variety"].get("msa", 0))
