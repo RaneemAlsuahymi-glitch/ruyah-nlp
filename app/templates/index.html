@@ -40,6 +40,9 @@ button:disabled{opacity:.45;cursor:default}
 .onb h1{font-size:2.45rem;line-height:1.38;font-weight:800;letter-spacing:-.01em}
 .hl{background:var(--purple);color:#fff;padding:0 .4rem;border-radius:.35rem;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .onb .lead{margin-top:.5rem;color:var(--muted)}
+.onb.quick{justify-content:center;text-align:center;cursor:pointer}
+.onb.quick .art{flex:0;min-height:260px}
+.onb.quick .go{margin:22px auto 0}
 .dots{display:flex;gap:6px;margin:18px 0 16px}
 .dots i{width:8px;height:8px;border-radius:8px;background:#fff}
 .dots i.on{width:26px;background:var(--btn)}
@@ -209,15 +212,24 @@ const slides=[
   {img:"wave",title:'اقرأ القصة<br>و<span class="hl">استمع</span> إليها',text:"كل قصة كتاب مصوّر، وتسمع كل صفحة بصوت واضح وهادئ."},
   {img:"think",title:'أجب عن<br><span class="hl">الأسئلة</span>',text:"اضغط على الإجابة أو قلها بصوتك، وستسمع ردًّا لطيفًا."}
 ];
+// calm background shapes behind the star (soft colours, no motion): halo, books, sparkles, cloud, lines
+const sparkle=(x,y,r,c)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="${c}"/>`;
+const decor=()=>`<svg class="swirl" viewBox="0 0 390 360" fill="none" aria-hidden="true">
+  <circle cx="195" cy="185" r="138" fill="#fff" opacity=".32"/>
+  <circle cx="195" cy="185" r="166" stroke="#fff" stroke-width="2" opacity=".45"/>
+  <g opacity=".9"><rect x="18" y="300" width="104" height="22" rx="6" fill="#c9c0f5"/><rect x="28" y="278" width="88" height="22" rx="6" fill="#f6cfae"/>
+    <rect x="22" y="256" width="96" height="22" rx="6" fill="#bfe3d6"/><rect x="34" y="234" width="78" height="22" rx="6" fill="#e9d3f2"/>
+    <path d="M18 311h104M28 289h88M22 267h96M34 245h78" stroke="#fff" stroke-width="2" opacity=".55"/></g>
+  <g opacity=".85"><ellipse cx="318" cy="58" rx="34" ry="15" fill="#fff"/><ellipse cx="342" cy="48" rx="22" ry="14" fill="#fff"/><ellipse cx="300" cy="52" rx="16" ry="11" fill="#fff"/></g>
+  ${sparkle(66,74,11,"#fff")}${sparkle(352,148,8,"#f3c98a")}${sparkle(334,292,10,"#fff")}${sparkle(150,40,6,"#c9c0f5")}
+  <path d="M-10 250C60 170 130 330 210 250S330 140 400 210" stroke="#fff" stroke-width="2.5" opacity=".6"/>
+  <path d="M300 330c40-30 70-10 100 10" stroke="#f3b98a" stroke-width="2.5" opacity=".7"/>
+</svg>`;
 function onboarding(i=0){
   const s=slides[i];
   render(`<section class="onb">
     <div class="art">
-      <svg class="swirl" viewBox="0 0 390 360" fill="none" aria-hidden="true">
-        <path d="M-10 250C60 170 130 330 210 250S330 140 400 210" stroke="#fff" stroke-width="2.5" opacity=".75"/>
-        <path d="M300 330c40-30 70-10 100 10" stroke="#f3b98a" stroke-width="2.5" opacity=".8"/>
-        <circle cx="62" cy="300" r="26" stroke="#fff" stroke-width="2.5" opacity=".6"/>
-      </svg>
+      ${decor()}
       ${i===0?'<span class="burst pink">مرحبًا</span><span class="burst purple">أهلًا</span>':''}
       <img src="${safe(stars[s.img])}" alt="نجمة رُؤية">
     </div>
@@ -228,6 +240,18 @@ function onboarding(i=0){
   const finish=()=>{store("welcomed",true);home()};
   root.querySelector("#skip").onclick=finish;
   root.querySelector("#go").onclick=()=>i<slides.length-1?onboarding(i+1):finish();
+}
+
+/* ---------- 1b. later visits: a short welcome, then home (tap to go now) ---------- */
+function quickWelcome(){
+  render(`<section class="onb quick" id="qw">
+    <div class="art">${decor()}<img src="${safe(stars.wave)}" alt="نجمة رُؤية"></div>
+    <h1>أهلًا <span class="hl">بعودتك!</span></h1><p class="lead">هيا نقرأ قصة معًا.</p>
+    <button class="go" id="go">ابدأ<span class="arr">${ic.arrow}</span></button>
+  </section>`,null);
+  let gone=false;const go=()=>{if(gone)return;gone=true;clearTimeout(t);home()};
+  const t=setTimeout(go,2500);
+  root.querySelector("#qw").onclick=go;
 }
 
 /* ---------- 2. home ---------- */
@@ -371,5 +395,5 @@ function showResult(){
   say("أحسنت! أنهيت القصة.");
 }
 
-load("welcomed",false)?home():onboarding();
+load("welcomed",false)?quickWelcome():onboarding();
 </script></body></html>
