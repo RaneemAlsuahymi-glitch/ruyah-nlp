@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>رُؤية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16152b;--purple:#7b6ff0;--purple-d:#5b4fd6;--lav:#d9d2f7;--lav-2:#e8e3fb;--lav-3:#f3f1fd;--peach:#fcc79a;--pink:#f5a3a8;--muted:#5f5a78;--line:#e3def5;--page:#e9ecf4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.7 Tajawal,system-ui,Tahoma,sans-serif}
+h1,h2,h3,p{margin:0}
+button{font:inherit;font-weight:700;color:var(--ink);border:0;border-radius:999px;min-height:48px;padding:.45rem 1.2rem;cursor:pointer;background:#fff;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--purple-d);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+
+/* phone frame (as in the design) */
+.phone{position:relative;width:min(100%,430px);min-height:100vh;margin:0 auto;overflow:hidden;background:#fbfaff}
+@media(min-width:500px){.phone{margin:24px auto;min-height:calc(100vh - 48px);border-radius:44px;box-shadow:0 30px 70px #3c3a7a24,0 0 0 8px #fff}}
+#app{min-height:inherit}
+.screen{position:relative;min-height:inherit;padding:22px 20px 112px}
+/* lavender top with soft clouds, white bottom */
+.sky{position:absolute;inset:0 0 auto 0;height:390px;background:
+  radial-gradient(120px 50px at 18% 12%,#ffffff9c,transparent 70%),
+  radial-gradient(160px 60px at 82% 4%,#ffffffb5,transparent 70%),
+  radial-gradient(140px 46px at 66% 30%,#ffffff6e,transparent 70%),
+  linear-gradient(180deg,var(--lav) 0,var(--lav-2) 62%,#fbfaff 100%);border-radius:0 0 34px 34px;pointer-events:none}
+.screen>*:not(.sky){position:relative}
+.muted{color:var(--muted)}
+
+/* ---------- onboarding ---------- */
+.onb{min-height:inherit;display:flex;flex-direction:column;padding:26px 22px 26px;background:
+  radial-gradient(150px 60px at 85% 8%,#ffffffa6,transparent 70%),radial-gradient(120px 50px at 12% 40%,#ffffff70,transparent 70%),
+  linear-gradient(170deg,#d6cdf7 0,#e2dbfa 55%,#ece8fc 100%)}
+.onb .art{position:relative;flex:1;min-height:340px;display:grid;place-items:center}
+.onb .art img{width:min(76%,300px);filter:drop-shadow(0 22px 24px #b9852a33);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.onb .art img{animation:none}}
+.swirl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.burst{position:absolute;display:grid;place-items:center;width:84px;height:84px;font-weight:800;font-size:1.02rem;
+  clip-path:polygon(50% 0,61% 16%,79% 9%,79% 28%,98% 35%,86% 50%,98% 65%,79% 72%,79% 91%,61% 84%,50% 100%,39% 84%,21% 91%,21% 72%,2% 65%,14% 50%,2% 35%,21% 28%,21% 9%,39% 16%)}
+.burst.pink{background:var(--pink);color:#6e1f2c;top:20%;left:0;transform:rotate(-12deg)}
+.burst.purple{background:#8f84f2;color:#fff;bottom:2%;right:2%;transform:rotate(10deg)}
+.onb h1{font-size:2.45rem;line-height:1.38;font-weight:800;letter-spacing:-.01em}
+.hl{background:var(--purple);color:#fff;padding:0 .4rem;border-radius:.35rem;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.onb .lead{margin-top:.5rem;color:var(--muted)}
+.dots{display:flex;gap:6px;margin:18px 0 16px}
+.dots i{width:8px;height:8px;border-radius:8px;background:#fff}
+.dots i.on{width:26px;background:var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px;border-radius:999px;background:#ffffff6b;border:1px solid #ffffffa8}
+.skip{background:transparent;border:1px solid #ffffffd0;min-width:96px}
+.go{display:inline-flex;align-items:center;gap:12px;padding:5px 18px 5px 5px;background:var(--peach)}
+.go .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff}
+.go .arr svg{width:18px;height:18px}
+
+/* ---------- home ---------- */
+.hello{display:flex;align-items:center;justify-content:space-between}
+.me{display:flex;align-items:center;gap:12px}
+.avatar{width:54px;height:54px;border-radius:50%;background:#fff;border:3px solid #fff;overflow:hidden;display:grid;place-items:center;box-shadow:0 4px 14px #6c5ce71f}
+.avatar img{width:112%;margin-top:6px}
+.me b{font-size:1.12rem}
+.me small{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:.86rem}
+.level{margin-top:18px;border-radius:26px;padding:16px 18px 20px;color:#fff;background:linear-gradient(135deg,#8a7ff3,#7365ea);position:relative;overflow:hidden;box-shadow:0 12px 26px #6c5ce733}
+.level h2{font-size:1.18rem}
+.level p{font-size:.88rem;opacity:.92}
+.level img{position:absolute;left:10px;top:4px;width:78px;transform:rotate(-8deg)}
+.track{margin-top:14px;height:12px;border-radius:12px;background:#ffffff5c;position:relative}
+.track b{position:absolute;top:0;bottom:0;right:0;border-radius:12px;background:#fff}
+.track b::after{content:"";position:absolute;left:-11px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--peach);border:4px solid #fff;box-shadow:0 2px 6px #0002}
+.circles{display:flex;justify-content:space-between;gap:6px;margin:18px 0 4px}
+.circles button{display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent;padding:0;min-height:0;font-weight:600;font-size:.82rem;color:var(--ink);flex:1}
+.circles .ci{width:62px;height:62px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 2px var(--purple),0 6px 14px #6c5ce722;background:var(--lav-3)}
+.circles .ci img{width:100%;height:100%;object-fit:cover}
+.section{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
+.section h2{font-size:1.15rem}
+.bigcards{display:grid;gap:14px}
+.bigcard{position:relative;border-radius:28px;min-height:178px;overflow:hidden;background:var(--tone);display:flex}
+.bigcard .copy{position:relative;z-index:1;flex:1.1;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.badge-ic{display:flex;align-items:center;gap:10px}
+.badge-ic span{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px var(--purple)}
+.badge-ic span svg{width:22px;height:22px;color:var(--purple-d)}
+.badge-ic h3{font-size:1.18rem}
+.bigcard .copy p{margin-top:auto;font-size:.86rem;color:var(--muted);line-height:1.55;max-width:12rem}
+.bigcard .pic{flex:1;position:relative}
+.bigcard .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to left,#000 60%,transparent);mask-image:linear-gradient(to left,#000 60%,transparent)}
+.corner{position:absolute;z-index:2;left:12px;top:12px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+.corner svg{width:18px;height:18px}
+
+/* ---------- library ---------- */
+.title-xl{font-size:2.05rem;line-height:1.3;font-weight:800;margin-top:6px}
+.title-xl em{font-style:normal;font-weight:500;color:var(--purple-d)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:18px -20px 4px;padding:0 20px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{min-height:44px;padding:.3rem 1.25rem;background:#fff;border:1px solid var(--line);font-weight:600;white-space:nowrap}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cards{display:grid;gap:14px;margin-top:14px}
+.scard{position:relative;border-radius:28px;min-height:168px;overflow:hidden;background:var(--tone);display:flex}
+.scard .copy{position:relative;z-index:1;flex:1.25;padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.scard .kicker{font-size:1.15rem;font-weight:800;line-height:1.3}
+.circled{display:inline-block;padding:0 .45rem;border:2px solid var(--ink);border-radius:50%/55%}
+.scard h3{font-size:1.15rem;line-height:1.35;font-weight:800}
+.scard p{font-size:.84rem;color:var(--muted);line-height:1.5}
+.scard .start{margin-top:auto;min-height:40px;padding:.2rem 1.2rem;background:var(--peach);font-size:.95rem}
+.scard .pic{flex:1;position:relative}
+.scard .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to left,#000 58%,transparent);mask-image:linear-gradient(to left,#000 58%,transparent)}
+.ring{position:absolute;z-index:2;left:12px;top:12px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--ink) calc(var(--p)*1%),#ffffffc0 0);direction:ltr}
+.ring span{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.86rem;font-weight:700}
+.done{font-size:.74rem;font-weight:700;color:var(--purple-d);background:#fff;border-radius:20px;padding:0 .55rem}
+
+/* ---------- reader & questions ---------- */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.top h2{flex:1;font-size:1.15rem;line-height:1.4}
+.round{width:48px;height:48px;min-height:0;padding:0;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px #6c5ce71a}
+.round svg{width:20px;height:20px}
+.panel{background:#fff;border-radius:30px;padding:14px;box-shadow:0 14px 34px #6c5ce717}
+.scene{aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:var(--lav-3);display:grid;place-items:center}
+.scene img{width:100%;height:100%;object-fit:cover}
+.reader-text{font-size:1.42rem;line-height:2;margin:14px 4px 6px;font-weight:500}
+.pager{display:flex;gap:6px;justify-content:center;margin:8px 0 14px}
+.pager i{width:8px;height:8px;border-radius:8px;background:#ddd7f6}.pager i.on{width:26px;background:var(--purple)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.ghost{background:var(--lav-3)}
+.listen{display:inline-flex;align-items:center;gap:8px;background:var(--lav-3)}
+.listen svg{width:20px;height:20px}
+.listen.playing{background:var(--lav)}
+.next{background:var(--purple);color:#fff}
+.qhead{display:flex;align-items:center;gap:12px}
+.qhead img{width:70px;flex:none}
+.qhead h2{font-size:1.25rem;line-height:1.5}
+.steps{display:flex;gap:6px;margin:14px 0}
+.steps i{flex:1;height:8px;border-radius:8px;background:#ebe7fb}.steps i.on{background:var(--purple)}
+.options{display:grid;gap:10px;margin:6px 0 14px}
+.options button{text-align:start;background:var(--lav-3);border:2px solid transparent;font-size:1.15rem;font-weight:600;min-height:58px;border-radius:20px;padding:.6rem 1rem}
+.options button:disabled{opacity:.55}
+.options button.right{background:#e2f6ea;border-color:#45a974;opacity:1}
+.options button.picked{border-color:var(--purple);opacity:1}
+.mic{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff}
+.mic svg{width:20px;height:20px}
+.mic.on{background:#c8435a}
+.fb{display:flex;align-items:center;gap:12px;margin-top:12px;background:var(--lav-3);border-radius:20px;padding:8px 12px;font-weight:600}
+.fb:empty{display:none}
+.fb img{width:58px;flex:none}
+.result{text-align:center;padding:26px 18px}
+.result img{width:170px;display:block;margin:0 auto 6px}
+
+/* ---------- bottom bar ---------- */
+nav{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--ink);box-shadow:0 14px 30px #16152b40;z-index:5}
+nav[hidden]{display:none}
+nav button{width:54px;height:54px;min-height:0;padding:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center}
+nav button.on{background:var(--peach);color:var(--ink)}
+nav svg{width:22px;height:22px}
+</style></head>
+<body>
+<div class="phone"><main id="app"></main></div>
+<nav id="nav" hidden aria-label="التنقل">
+  <button data-go="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></button>
+  <button data-go="library" aria-label="القصص"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7.5h6"/></svg></button>
+</nav>
+<script>
+const stories={{ stories|tojson }}, questions={{ questions|tojson }};
+const covers={{ covers|tojson }}, pageImages={{ page_images|tojson }}, audio={{ audio|tojson }}, stars={{ stars|tojson }};
+const settingNames={school:"المدرسة",home:"البيت",family:"العائلة"};
+const settingInfo={school:"مواقف من يومك في المدرسة",home:"مواقف من يومك في البيت",family:"مواقف من يومك مع العائلة"};
+const ordinals=["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة"];
+const tones=["#dcebfb","#ebe5fb","#fde9e4","#e1f3ee","#fbeedc"];
+const ar=new Intl.NumberFormat("ar-SA");
+const root=document.getElementById("app"), nav=document.getElementById("nav");
+const ic={
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17 7 7M7 16V7h9"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+  speaker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4zM16.5 9a4 4 0 0 1 0 6"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'
+};
+let reading=null, quiz=null, player=null, recognition=null, filter="all";
+const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
+
+/* sound: Gemini narration files for story pages, the browser's voice for everything else */
+function stopSound(){
+  if(player){player.pause();player=null}
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  if(recognition){try{recognition.abort()}catch{}recognition=null}
+  document.querySelectorAll(".listen.playing").forEach(b=>b.classList.remove("playing"));
+}
+function say(text){
+  stopSound();if(!("speechSynthesis" in window))return;
+  const u=new SpeechSynthesisUtterance(text);u.lang="ar-SA";u.rate=.85;speechSynthesis.speak(u);
+}
+function narrate(storyId,page,text,btn){
+  stopSound();
+  const src=(audio[storyId]||[])[page];
+  if(!src){say(text);return}
+  player=new Audio(src);
+  if(btn){btn.classList.add("playing");player.onended=()=>btn.classList.remove("playing")}
+  player.play().catch(()=>{if(btn)btn.classList.remove("playing")});
+}
+
+function render(html,tab){
+  stopSound();root.innerHTML=html;window.scrollTo(0,0);
+  nav.hidden=!tab;nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.go===tab));
+}
+nav.onclick=e=>{const b=e.target.closest("button");if(b)(b.dataset.go==="home"?home:library)()};
+const doneCount=()=>stories.filter(s=>load("read-"+s.id,false)).length;
+
+/* ---------- 1. onboarding: three slides that describe what the app does ---------- */
+const slides=[
+  {img:"main",title:'لنبدأ مغامرة<br><span class="hl">القراءة</span> معًا',text:"قصص قصيرة عن مواقف من يومك في البيت والمدرسة ومع العائلة."},
+  {img:"wave",title:'اقرأ القصة<br>و<span class="hl">استمع</span> إليها',text:"كل قصة كتاب مصوّر، وتسمع كل صفحة بصوت واضح وهادئ."},
+  {img:"think",title:'أجب عن<br><span class="hl">الأسئلة</span>',text:"اضغط على الإجابة أو قلها بصوتك، وستسمع ردًّا لطيفًا."}
+];
+function onboarding(i=0){
+  const s=slides[i];
+  render(`<section class="onb">
+    <div class="art">
+      <svg class="swirl" viewBox="0 0 390 360" fill="none" aria-hidden="true">
+        <path d="M-10 250C60 170 130 330 210 250S330 140 400 210" stroke="#fff" stroke-width="2.5" opacity=".75"/>
+        <path d="M300 330c40-30 70-10 100 10" stroke="#f3b98a" stroke-width="2.5" opacity=".8"/>
+        <circle cx="62" cy="300" r="26" stroke="#fff" stroke-width="2.5" opacity=".6"/>
+      </svg>
+      ${i===0?'<span class="burst pink">مرحبًا</span><span class="burst purple">أهلًا</span>':''}
+      <img src="${safe(stars[s.img])}" alt="نجمة رُؤية">
+    </div>
+    <h1>${s.title}</h1><p class="lead">${s.text}</p>
+    <div class="dots">${slides.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>
+    <div class="bar"><button class="skip" id="skip">تخطَّ</button><button class="go" id="go">${i<slides.length-1?"التالي":"ابدأ القراءة"}<span class="arr">${ic.arrow}</span></button></div>
+  </section>`,null);
+  const finish=()=>{store("welcomed",true);home()};
+  root.querySelector("#skip").onclick=finish;
+  root.querySelector("#go").onclick=()=>i<slides.length-1?onboarding(i+1):finish();
+}
+
+/* ---------- 2. home ---------- */
+function home(){
+  const done=doneCount(), pct=Math.round(100*done/stories.length);
+  const settings=[...new Set(stories.map(s=>s.setting))];
+  render(`<section class="screen"><div class="sky"></div>
+    <div class="hello"><div class="me"><div class="avatar"><img src="${safe(stars.wave)}" alt=""></div>
+      <div><b>مرحبًا بك!</b><small>${ic.chart.replace('<svg','<svg width="15" height="15"')} تقدّمك ${ar.format(pct)}٪</small></div></div></div>
+    <div class="level"><img src="${safe(stars.calm)}" alt="">
+      <h2>القصص المقروءة: ${ar.format(done)} من ${ar.format(stories.length)}</h2>
+      <p>${done===stories.length?"قرأت كل القصص. أحسنت!":"كل قصة تقرؤها خطوة جديدة."}</p>
+      <div class="track"><b style="width:${Math.max(pct,6)}%"></b></div></div>
+    <div class="circles">${stories.map(s=>`<button data-id="${safe(s.id)}"><span class="ci">${covers[s.id]?`<img src="${safe(covers[s.id])}" alt="">`:""}</span>${safe(s.short)}</button>`).join("")}</div>
+    <div class="section"><h2>أين تحدث القصة؟</h2></div>
+    <div class="bigcards">${settings.map((k,i)=>{const list=stories.filter(s=>s.setting===k),c=covers[list[0].id];
+      return `<article class="bigcard" style="--tone:${tones[i%tones.length]}"><div class="copy"><div class="badge-ic"><span>${ic.book}</span><h3>${safe(settingNames[k]||k)}</h3></div>
+        <p>${safe(settingInfo[k]||"")}: ${list.length===1?"قصة واحدة":list.length===2?"قصتان":ar.format(list.length)+" قصص"}</p></div>
+        <div class="pic">${c?`<img src="${safe(c)}" alt="">`:""}</div><button class="corner" data-k="${safe(k)}" aria-label="افتح قصص ${safe(settingNames[k]||k)}">${ic.arrow}</button></article>`}).join("")}</div>
+  </section>`,"home");
+  root.querySelectorAll(".circles button").forEach(b=>b.onclick=()=>openStory(stories.find(s=>s.id===b.dataset.id)));
+  root.querySelectorAll(".corner").forEach(b=>b.onclick=()=>{filter=b.dataset.k;library(false)});
+}
+
+/* ---------- 3. library ---------- */
+function library(resetFilter=true){
+  if(resetFilter)filter="all";
+  const settings=[...new Set(stories.map(s=>s.setting))];
+  render(`<section class="screen"><div class="sky"></div>
+    <h1 class="title-xl">اختر قصة<br><em>تقرؤها الآن</em></h1>
+    <div class="chips">${[["all","الكل"],...settings.map(k=>[k,settingNames[k]||k])].map(([k,l])=>`<button data-k="${safe(k)}" class="${k===filter?"on":""}">${safe(l)}</button>`).join("")}</div>
+    <div class="cards" id="cards"></div></section>`,"library");
+  root.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{filter=b.dataset.k;root.querySelectorAll(".chips button").forEach(x=>x.classList.toggle("on",x===b));drawCards()});
+  drawCards();
+}
+function drawCards(){
+  const box=root.querySelector("#cards");box.innerHTML="";
+  stories.forEach((s,i)=>{
+    if(filter!=="all"&&s.setting!==filter)return;
+    const total=questions.filter(q=>q.story_id===s.id).length, score=load("score-"+s.id,null), read=load("read-"+s.id,false);
+    const pct=score?Math.round(100*score.correct/score.total):0;
+    const card=document.createElement("article");card.className="scard";card.style.setProperty("--tone",tones[i%tones.length]);
+    card.innerHTML=`<div class="copy">${read?'<span class="done">★ قرأتها</span>':""}
+      <span class="kicker">القصة <span class="circled">${ordinals[i]||ar.format(i+1)}</span></span>
+      <h3>${safe(s.title)}</h3><p>${safe(s.situation)}</p><button class="start">${read?"اقرأ مرة أخرى":"ابدأ"}</button></div>
+      <div class="pic">${covers[s.id]?`<img src="${safe(covers[s.id])}" alt="">`:""}</div>
+      <div class="ring" style="--p:${pct}" title="الإجابات الصحيحة في آخر مرة"><span>${ar.format(score?score.correct:0)}/${ar.format(total)}</span></div>`;
+    card.querySelector(".start").onclick=()=>openStory(s);
+    box.append(card);
+  });
+}
+
+/* ---------- 4. reader ---------- */
+function openStory(story){reading={story,index:0};showPage(true)}
+function showPage(autoplay){
+  const r=reading,s=r.story,i=r.index,last=i===s.pages.length-1;
+  if(last)store("read-"+s.id,true);
+  const img=(pageImages[s.id]||[])[i]||covers[s.id];
+  render(`<section class="screen"><div class="sky" style="height:260px"></div>
+    <div class="top"><button class="round" id="close" aria-label="رجوع إلى القصص">${ic.back}</button><h2>${safe(s.title)}</h2></div>
+    <div class="panel"><div class="scene">${img?`<img alt="صورة من القصة" src="${safe(img)}">`:""}</div>
+      <p class="reader-text">${safe(s.pages[i])}</p>
+      <div class="pager">${s.pages.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>
+      <div class="row"><button class="ghost" id="prev" ${i===0?"disabled":""}>السابق</button>
+        <button class="listen" id="listen">${ic.speaker}استمع</button>
+        ${last?`<button class="go" id="next">الأسئلة<span class="arr">${ic.arrow}</span></button>`:`<button class="next" id="next">التالي</button>`}</div></div></section>`,"library");
+  const listen=root.querySelector("#listen");
+  root.querySelector("#close").onclick=()=>library();
+  root.querySelector("#prev").onclick=()=>{r.index--;showPage(true)};
+  listen.onclick=()=>narrate(s.id,i,s.pages[i],listen);
+  root.querySelector("#next").onclick=last?startQuiz:()=>{r.index++;showPage(true)};
+  if(autoplay)narrate(s.id,i,s.pages[i],listen);
+}
+
+/* ---------- 5. questions: all five questions of the story, in order ---------- */
+function startQuiz(){
+  const list=questions.filter(q=>q.story_id===reading.story.id);
+  if(!list.length)return library();
+  quiz={list,index:0,correct:0,busy:false,answered:false};showQuestion();
+}
+function showQuestion(){
+  const z=quiz,q=z.list[z.index];z.answered=false;z.busy=false;
+  const canSpeak=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+  render(`<section class="screen"><div class="sky" style="height:260px"></div>
+    <div class="top"><button class="round" id="close" aria-label="رجوع إلى القصص">${ic.back}</button><h2>${safe(reading.story.title)}</h2></div>
+    <div class="panel">
+      <div class="qhead"><img src="${safe(stars.think)}" alt=""><div><p class="muted">السؤال ${ar.format(z.index+1)} من ${ar.format(z.list.length)}</p><h2>${safe(q.question)}</h2></div></div>
+      <div class="steps">${z.list.map((_,k)=>`<i class="${k<z.index?"on":""}"></i>`).join("")}</div>
+      <div class="options"></div>
+      <div class="row"><button class="listen" id="hear">${ic.speaker}اسمع السؤال</button>${canSpeak?`<button class="mic" id="mic">${ic.mic}<span>أجب بصوتك</span></button>`:""}</div>
+      <div class="fb" id="fb" role="status"></div></div></section>`,"library");
+  root.querySelector("#close").onclick=()=>library();
+  const box=root.querySelector(".options");
+  q.options.forEach((o,i)=>{const b=document.createElement("button");b.textContent=o;b.onclick=()=>submit(q,{idx:i});box.append(b)});
+  root.querySelector("#hear").onclick=()=>say(q.question+". "+q.options.join("، "));
+  if(canSpeak)root.querySelector("#mic").onclick=()=>listen(q);
+  say(q.question);
+}
+function feedback(text,pose){root.querySelector("#fb").innerHTML=`<img src="${safe(stars[pose])}" alt=""><span>${safe(text)}</span>`}
+function listen(q){
+  const z=quiz;if(!z||z.answered||z.busy||recognition)return;
+  stopSound();
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition, rec=new R(), mic=root.querySelector("#mic");
+  recognition=rec;rec.lang="ar-SA";rec.interimResults=false;mic.classList.add("on");mic.querySelector("span").textContent="أستمع إليك…";
+  rec.onresult=e=>{if(quiz===z)submit(q,{text:e.results[0][0].transcript})};
+  rec.onerror=()=>{if(quiz===z&&!z.answered)feedback("لم أسمعك جيدًا. يمكنك أن تحاول مرة أخرى أو تضغط على إجابة.","think")};
+  rec.onend=()=>{if(recognition===rec)recognition=null;if(mic.isConnected){mic.classList.remove("on");mic.querySelector("span").textContent="أجب بصوتك"}};
+  try{rec.start()}catch{recognition=null;rec.onerror()}
+}
+async function submit(q,payload){
+  const z=quiz;if(!z||z.answered||z.busy)return;
+  z.busy=true;stopSound();
+  try{
+    const res=await fetch("api/answer",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({qid:q.qid,...payload})});
+    if(!res.ok)throw Error("request failed");
+    const r=await res.json();
+    if(quiz!==z)return;
+    if(r.status==="unclear"){feedback(r.feedback,"think");say(r.feedback);return}
+    z.answered=true;if(r.status==="correct")z.correct++;
+    root.querySelectorAll(".options button").forEach((b,i)=>{b.disabled=true;if(i===q.answer_idx)b.classList.add("right");else if(i===r.chosen)b.classList.add("picked")});
+    feedback(r.feedback,r.status==="correct"?"wave":"calm");say(r.feedback);
+    const last=z.index+1===z.list.length, nb=document.createElement("button");
+    nb.className="next";nb.textContent=last?"النتيجة":"السؤال التالي";
+    nb.onclick=()=>{z.index++;last?showResult():showQuestion()};root.querySelector(".row").append(nb);
+  }catch{if(quiz===z)feedback("تعذّر إرسال الإجابة. حاول مرة أخرى.","think")}
+  finally{z.busy=false}
+}
+function showResult(){
+  const s=reading.story;store("score-"+s.id,{correct:quiz.correct,total:quiz.list.length});
+  render(`<section class="screen"><div class="sky" style="height:300px"></div><div class="panel result" style="margin-top:40px"><img src="${safe(stars.main)}" alt="">
+    <h1>أحسنت! أنهيت القصة</h1><p class="muted">الإجابات الصحيحة: ${ar.format(quiz.correct)} من ${ar.format(quiz.list.length)}</p>
+    <div class="row" style="justify-content:center;margin-top:18px"><button class="ghost" id="again">اقرأ مرة أخرى</button><button class="go" id="more">قصة أخرى<span class="arr">${ic.arrow}</span></button></div></div></section>`,"library");
+  root.querySelector("#again").onclick=()=>openStory(s);root.querySelector("#more").onclick=()=>library();
+  say("أحسنت! أنهيت القصة.");
+}
+
+load("welcomed",false)?home():onboarding();
+</script></body></html>

@@ -1,0 +1,217 @@
+% Ruyah – CS 463 final project paper (ACL template).
+% Overleaf: upload this folder, set Menu > Compiler > XeLaTeX, and compile main.tex.
+% The numbers come from results/summary.json:  python paper/make_results_tex.py  (writes results_macros.tex and copies the figures).
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{microtype}
+\usepackage[english,bidi=default]{babel}
+\babelfont{rm}{TeX Gyre Termes}
+\babelprovide[import]{arabic}
+\babelfont[*arabic]{rm}{Noto Sans Arabic}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\input{results_macros}
+
+\newcommand{\ar}[1]{\foreignlanguage{arabic}{#1}}
+
+\title{Ruyah: Interactive Arabic Social Stories for Autistic Children}
+
+\author{Raneem Alsuhaymi \and Hanaa Alsehli \\
+  College of Computer Science and Engineering, Taibah University \\
+  CS 463 -- Natural Language Processing}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Social Stories help autistic children understand social situations, but experts write them under strict criteria, and culturally grounded Arabic material is scarce.
+We present Ruyah, a system that generates Arabic Social Stories in simplified Modern Standard Arabic (MSA), asks multiple-choice comprehension questions about them, and understands the child's spoken answer.
+We adapt the criteria-guided prompting of SS-GEN to Arabic with Gemini, generate questions with few-shot prompting based on the FairytaleQA question types, and compare three methods that map a spoken answer to an option: simple matching, TF-IDF similarity, and Gemini.
+On \NTest{} held-out simulated answers in MSA and Saudi dialect, \BestMethod{} reached the highest macro-F1 (\BestFone{}), compared with \SimpleFone{} for the simple-matching baseline.
+Before revision, \StoryDescPct{}\% of the generated stories had a descriptive orientation and \QAcceptPct{}\% of the generated questions were acceptable.
+\end{abstract}
+
+\section{Introduction}
+Autistic children often misunderstand social situations \citep{feng2025ssgen}, and Social Stories, short structured stories that explain a situation and suggest an appropriate response, are an efficacious intervention for them \citep{guo2026social}.
+Experts write Social Stories under strict criteria, which makes them costly and limited in diversity \citep{feng2025ssgen}.
+Large language models (LLMs) offer a more affordable way to produce them, but making the models follow the criteria remains challenging \citep{feng2025ssgen}.
+In addition, culturally grounded digital therapy materials for Arabic-speaking autistic children remain scarce \citep{azad2026harf}.
+To our knowledge, no system generates Arabic Social Stories and automatically checks whether children understood them.
+
+Our goal is to generate Arabic Social Stories in simplified MSA for autistic children who can communicate verbally, set in places familiar to Arab children (home, school, and family gatherings) and reviewed by our team.
+Each story is presented as a narrated picture book followed by multiple-choice comprehension questions, which the child answers by tapping or speaking, and the child receives only pre-written, reviewed feedback.
+The child uses the system under a parent's supervision.
+
+\paragraph{Related work.}
+SS-GEN \citep{feng2025ssgen} prompts LLMs with Social Story criteria and filters the output through human review, but it produces English stories and does not check the child's understanding.
+Two other systems based on Social Stories check understanding differently: AdaptED Stories \citep{enkhjargal2026adapted} relies on a practitioner to rate it, and EmoEden \citep{tang2024emoeden} lets GPT-4 judge answers and write feedback without human review.
+For Arabic, \citet{boukhalfa2025crafting} found a fine-tuned Gemini 2.0 the strongest of the models they tested for culturally aligned children's stories, but they did not target Social Stories or comprehension questions.
+Digital Harf \citep{azad2026harf} supports Arabic autism therapy but leaves social communication scenarios for future work.
+For questions, FairytaleQA \citep{xu2022fairytaleqa} defines narrative question types for open-ended English questions, and distractors in multiple-choice questions are mainly evaluated by human judgment \citep{alhazmi2024distractor}.
+
+\paragraph{Contributions.}
+(1) We adapt the criteria-guided prompting of SS-GEN to simplified MSA and Arab settings.
+(2) We generate multiple-choice comprehension questions for these stories using the FairytaleQA question types.
+(3) We compare three simple methods for understanding the child's spoken answer on a labeled set of simulated answers in MSA and Saudi dialect.
+(4) We release our data, our ratings, a step-by-step notebook, and a working web prototype.
+
+\section{Data Collection and Exploration}
+\paragraph{Sources.}
+No reference Arabic Social Stories or questions exist for our situations, so we built our own data.
+We chose five everyday situations from Arab children's daily life: waiting in line at the school canteen, receiving guests at home, fastening the seat belt in the car, loud sounds at family gatherings, and asking the teacher for help.
+Following our implementation plan, Gemini first generated one story per situation; after we reviewed the stories, it generated five questions per story; and after we reviewed the questions, it generated seven short simulated spoken answers per question in MSA and Saudi dialect, including unclear answers.
+No real children's data were collected, and no children or specialists took part.
+
+\paragraph{Preparation.}
+One team member rated every generated story and question and then revised the failing ones; the same member checked the label of every answer (option 1--3 or unclear), starting from a label suggested by Gemini, and corrected \NRevLabels{} labels.
+The other member independently rated all five stories and a random 30\% of the questions, and labeled a random 30\% of the answers without the suggested labels, so that we could measure agreement.
+Each story was split into three picture-book pages, and the answers were normalized with CAMeL Tools \citep{obeid2020camel} (diacritics, alef, alef maqsura, and teh marbuta).
+
+\paragraph{Exploration.}
+The final stories have on average \AvgSentences{} sentences and \AvgWordsPerSentence{} words per sentence.
+The \NAnswers{} labeled answers contain \NDialect{} in dialect and \NMsa{} in MSA (Figure~\ref{fig:data}).
+\DataFinding{}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_data.png}
+\caption{Left: questions per FairytaleQA type. Right: simulated answers by label and language variety.}
+\label{fig:data}
+\end{figure}
+
+\section{Methods}
+Figure~\ref{fig:pipeline} shows how the components fit together. All text generation uses Gemini~3.8 Flash \citep{gemini38flash} through prompting, without fine-tuning.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=center, font=\small, minimum height=1.1cm, text width=2.05cm, fill=#1},
+  box/.default=white, arr/.style={-{Latex[length=2mm]}, thick}, node distance=0.36cm]
+\node[box=blue!8] (sit) {Social situation\\(5 Arab settings)};
+\node[box=blue!8, right=of sit] (story) {(1) Story\\generation:\\Gemini + criteria};
+\node[box=orange!15, right=of story] (rev1) {Review:\\rate and revise\\stories};
+\node[box=blue!8, right=of rev1] (q) {(2) Question\\generation:\\Gemini, few-shot};
+\node[box=orange!15, right=of q] (rev2) {Review:\\rate and revise\\questions};
+\node[box=green!10, below=0.75cm of rev2] (book) {Picture book with\\Gemini narration};
+\node[box=green!10, left=of book] (child) {Child answers by\\tapping or speaking};
+\node[box=green!10, left=of child] (asr) {Speech recognition\\(Web Speech API)};
+\node[box=blue!8, left=of asr, text width=2.7cm] (und) {(3) Answer understanding: matching / TF-IDF / Gemini};
+\node[box=green!10, left=of und] (fb) {Pre-written,\\reviewed\\feedback};
+\draw[arr] (sit) -- (story); \draw[arr] (story) -- (rev1); \draw[arr] (rev1) -- (q); \draw[arr] (q) -- (rev2);
+\draw[arr] (rev2) -- (book); \draw[arr] (book) -- (child); \draw[arr] (child) -- (asr); \draw[arr] (asr) -- (und); \draw[arr] (und) -- (fb);
+\end{tikzpicture}
+\caption{Ruyah. Blue: the three NLP tasks; orange: human review by our team; green: the web prototype used by the child with a parent.}
+\label{fig:pipeline}
+\end{figure*}
+
+\paragraph{Story generation.}
+One prompt asks for one story per situation and lists criteria adapted from SS-GEN: structural clarity (a title, an introduction, a body, and a positive conclusion), descriptive orientation (mostly descriptive sentences that answer where, when, who, what, and why, with at most two flexible coaching sentences such as \mbox{\ar{أستطيع أن أتنفس ببطء}}), and situational safety (no harmful, frightening, or shaming content).
+It also asks for simplified MSA in the first person, short literal sentences, 7--9 sentences, and culturally appropriate behavior in a familiar Arab setting.
+
+\paragraph{Question generation.}
+A few-shot prompt asks for five 3-option questions per reviewed story using the FairytaleQA question types (character, setting, action, feeling, causal relationship, outcome resolution, and prediction), each answerable from the story, with one correct option and plausible distractors.
+We wrote the examples about a situation outside our set (visiting the dentist); few-shot prompting reduced nonsensical distractors in prior work \citep{alhazmi2024distractor}.
+
+\paragraph{Answer understanding.}
+Each method maps the transcribed answer to one of the three options or to ``unclear'':
+(a) \emph{simple matching} (baseline) returns an option if the normalized answer equals it or one contains the other;
+(b) \emph{TF-IDF} computes the cosine similarity of character 2--4-grams between the answer and each option and returns the best option if its score reaches a threshold;
+(c) \emph{Gemini} receives the question, the options, and the answer and returns an option number or 0 for ``unclear'' (temperature 0).
+We use 20\% of the answers (stratified by label) as a dev set, only to tune the TF-IDF threshold (\Threshold{}), and the remaining 80\% (\NTest{} answers) as the test set; the TF-IDF vocabulary is fitted on the options and the dev answers only.
+
+\paragraph{Prototype.}
+A Flask web application shows each story as a three-page picture book with illustrations made with a free image-generation tool and narration generated with Gemini text-to-speech.
+The child answers the five questions by tapping or by speaking (Web Speech API); the answer is mapped with the method that reached the highest macro-F1, and the child hears only pre-written feedback.
+
+\paragraph{Evaluation.}
+Stories are rated with the SS-GEN quality criteria \citep{feng2025ssgen}: structural clarity on a 1--5 scale, and descriptive orientation and situational safety as yes/no questions; we also check whether each story fits Arab culture \citep{boukhalfa2025crafting}.
+Questions are rated yes/no on clarity, answerability from the story, a single correct option, and plausible distractors, and a question is acceptable only if it passes all four.
+The ratings apply to the generated output before revision, and agreement is measured with Cohen's $\kappa$ (quadratic weights for clarity).
+Answer understanding is measured with accuracy and macro-F1 over the four classes (three options and ``unclear''); macro-F1 treats all classes equally.
+
+\section{Results and Comparison}
+\paragraph{Answer understanding.}
+Table~\ref{tab:main} compares the three methods on the same test set with the same metrics, and Figure~\ref{fig:confusion} shows their confusion matrices.
+\MainFinding{}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{lcccc}
+\toprule
+ & & & \multicolumn{2}{c}{Macro-F1 by variety} \\
+\cmidrule(lr){4-5}
+Method & Acc. & Macro-F1 & MSA & Dialect \\
+\midrule
+\MainTableRows
+\bottomrule
+\end{tabular}
+\caption{Answer understanding on the \NTest{} test answers (\NTestMsa{} MSA, \NTestDialect{} dialect; four classes: three options and ``unclear''). Simple matching is the baseline.}
+\label{tab:main}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_confusion.png}
+\caption{Confusion matrices of the three methods on the test set (rows: true label; columns: predicted label).}
+\label{fig:confusion}
+\end{figure*}
+
+\paragraph{Error analysis.}
+\ErrorAnalysis{}
+
+\paragraph{Story and question quality.}
+Table~\ref{tab:quality} reports our ratings of the generated output before revision.
+\QualityFinding{}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+Criterion & Value \\
+\midrule
+\QualityTableRows
+\bottomrule
+\end{tabular}
+\caption{Quality of the five generated stories and \NQuestions{} generated questions before revision.}
+\label{tab:quality}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Items & $n$ & $\kappa$ & Agree.\ (\%) \\
+\midrule
+\KappaTableRows
+\bottomrule
+\end{tabular}
+\caption{Agreement between the two team members ($n$: number of paired ratings).}
+\label{tab:kappa}
+\end{table}
+
+\paragraph{Agreement.}
+Table~\ref{tab:kappa} reports Cohen's $\kappa$ between the two team members. \KappaFinding{}
+
+\section{Conclusion}
+Ruyah generates Arabic Social Stories and comprehension questions with criteria-guided prompting and checks the child's spoken answer.
+\ConclusionFinding{}
+In the prototype, every story, question, and feedback message is reviewed before it reaches the child.
+
+\paragraph{Limitations.}
+The spoken answers are simulated and were generated by the same model that we evaluate as one of the methods, which may favor Gemini; real children's speech would include more disfluencies and speech recognition errors, which our evaluation excludes.
+The data are small (five stories, \NQuestions{} questions, and \NAnswers{} answers), the raters are the authors, and no specialists or children took part, so our results say nothing about therapeutic benefit.
+
+\paragraph{Future work.}
+We plan a pilot with specialists and parents that uses real, consented recordings of children's answers, to evaluate speech recognition and answer understanding together.
+
+\bibliography{refs}
+
+\end{document}
