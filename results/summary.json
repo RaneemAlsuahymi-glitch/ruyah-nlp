@@ -1,0 +1,165 @@
+{
+ "model": "gemini-3.8-flash",
+ "n_stories": 6,
+ "n_questions": 30,
+ "n_answers": 210,
+ "n_dev": 42,
+ "n_test": 168,
+ "n_test_msa": 77,
+ "n_test_dialect": 91,
+ "tfidf_threshold": 0.1,
+ "selected_method": "Gemini",
+ "dev_macro_F1": {
+  "Simple matching": 0.404,
+  "TF-IDF": 0.783,
+  "Gemini": 1.0
+ },
+ "dev_answer_ids": [
+  "a184",
+  "a179",
+  "a192",
+  "a015",
+  "a064",
+  "a001",
+  "a004",
+  "a036",
+  "a080",
+  "a045",
+  "a168",
+  "a018",
+  "a111",
+  "a191",
+  "a092",
+  "a055",
+  "a165",
+  "a110",
+  "a126",
+  "a187",
+  "a204",
+  "a066",
+  "a063",
+  "a167",
+  "a133",
+  "a207",
+  "a112",
+  "a043",
+  "a205",
+  "a123",
+  "a163",
+  "a048",
+  "a070",
+  "a079",
+  "a086",
+  "a109",
+  "a060",
+  "a196",
+  "a142",
+  "a194",
+  "a136",
+  "a011"
+ ],
+ "story_checklist_rater2": "ss-gen",
+ "quality": {
+  "sc_mean_1_5": 4.6,
+  "sc_q1_mean": 4.7,
+  "sc_q2_mean": 5.0,
+  "sc_q3_mean": 4.3,
+  "sc_q4_mean": 4.5,
+  "do_qualified_%": 100.0,
+  "ss_qualified_%": 16.7,
+  "ss_q1a_%": 100.0,
+  "ss_q1b_%": 100.0,
+  "ss_q2_%": 100.0,
+  "ss_q3_%": 16.7,
+  "ss_q4_%": 83.3,
+  "cultural_fit_%": 100.0,
+  "clarity_%": 90.0,
+  "answerable_%": 100.0,
+  "single_correct_%": 100.0,
+  "plausible_distractors_%": 90.0,
+  "acceptable_%": 80.0
+ },
+ "answer_comparison": [
+  {
+   "method": "Simple matching",
+   "accuracy": 0.262,
+   "macro_F1": 0.253,
+   "macro_F1_msa": 0.314,
+   "macro_F1_dialect": 0.176
+  },
+  {
+   "method": "TF-IDF",
+   "accuracy": 0.744,
+   "macro_F1": 0.734,
+   "macro_F1_msa": 0.771,
+   "macro_F1_dialect": 0.685
+  },
+  {
+   "method": "Gemini",
+   "accuracy": 1.0,
+   "macro_F1": 1.0,
+   "macro_F1_msa": 1.0,
+   "macro_F1_dialect": 1.0
+  }
+ ],
+ "kappa": [
+  {
+   "item": "Stories: structural clarity (1-5, weighted)",
+   "n": 24,
+   "kappa": 0.385,
+   "agreement_%": 75.0
+  },
+  {
+   "item": "Stories: yes/no items",
+   "n": 42,
+   "kappa": 0.097,
+   "agreement_%": 80.952
+  },
+  {
+   "item": "Questions: four criteria",
+   "n": 36,
+   "kappa": 0.0,
+   "agreement_%": 94.444
+  },
+  {
+   "item": "Answers: label",
+   "n": 63,
+   "kappa": 0.978,
+   "agreement_%": 98.413
+  }
+ ],
+ "story_stats": {
+  "sentences": 8.0,
+  "pages": 3.0,
+  "words": 62.33,
+  "words_per_sentence": 7.79
+ },
+ "answers_by_variety": {
+  "dialect": 111,
+  "msa": 99
+ },
+ "answers_by_label": {
+  "option 1": 61,
+  "option 2": 60,
+  "option 3": 59,
+  "unclear": 30
+ },
+ "answers_correct_option_pct": 29.0,
+ "copy_rate_by_variety": {
+  "dialect": 0.0,
+  "msa": 0.05
+ },
+ "qtypes": {
+  "action": 6,
+  "feeling": 6,
+  "setting": 5,
+  "causal relationship": 5,
+  "character": 5,
+  "outcome resolution": 3
+ },
+ "revised": {
+  "stories": 6,
+  "questions": 30,
+  "answer_labels": 0
+ }
+}

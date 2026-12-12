@@ -179,7 +179,7 @@ const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
 
-/* sound: Gemini narration files for story pages, the browser's voice for everything else */
+/* sound: one voice for the whole app (the browser's speech synthesis), so the child always hears the same voice */
 function stopSound(){
   if(player){player.pause();player=null}
   if("speechSynthesis" in window)speechSynthesis.cancel();
@@ -191,12 +191,9 @@ function say(text){
   const u=new SpeechSynthesisUtterance(text);u.lang="ar-SA";u.rate=.85;speechSynthesis.speak(u);
 }
 function narrate(storyId,page,text,btn){
-  stopSound();
-  const src=(audio[storyId]||[])[page];
-  if(!src){say(text);return}
-  player=new Audio(src);
-  if(btn){btn.classList.add("playing");player.onended=()=>btn.classList.remove("playing")}
-  player.play().catch(()=>{if(btn)btn.classList.remove("playing")});
+  say(text);
+  if(btn&&"speechSynthesis" in window){btn.classList.add("playing");
+    const t=setInterval(()=>{if(!speechSynthesis.speaking){btn.classList.remove("playing");clearInterval(t)}},300)}
 }
 
 function render(html,tab){
@@ -378,11 +375,18 @@ async function submit(q,payload){
     if(quiz!==z)return;
     if(r.status==="unclear"){feedback(r.feedback,"think");say(r.feedback);return}
     z.answered=true;if(r.status==="correct")z.correct++;
-    root.querySelectorAll(".options button").forEach((b,i)=>{b.disabled=true;if(i===q.answer_idx)b.classList.add("right");else if(i===r.chosen)b.classList.add("picked")});
-    feedback(r.feedback,r.status==="correct"?"wave":"calm");say(r.feedback);
-    const last=z.index+1===z.list.length, nb=document.createElement("button");
-    nb.className="next";nb.textContent=last?"النتيجة":"السؤال التالي";
-    nb.onclick=()=>{z.index++;last?showResult():showQuestion()};root.querySelector(".row").append(nb);
+    const btns=[...root.querySelectorAll(".options button")];
+    btns.forEach((b,i)=>{b.disabled=true;if(i===q.answer_idx)b.classList.add("right");else if(i===r.chosen)b.classList.add("picked")});
+    const showNext=()=>{const last=z.index+1===z.list.length, nb=document.createElement("button");
+      nb.className="next";nb.textContent=last?"النتيجة":"السؤال التالي";
+      nb.onclick=()=>{z.index++;last?showResult():showQuestion()};root.querySelector(".row").append(nb)};
+    if(r.status==="correct"){feedback(r.feedback,"wave");say(r.feedback);showNext();return}
+    // wrong: model the correct answer, then the child taps it (active response) and hears short praise
+    feedback(r.feedback+". "+r.practice,"calm");say(r.feedback+". "+r.practice);
+    const mic=root.querySelector("#mic");if(mic)mic.disabled=true;
+    btns.forEach((b,i)=>{b.disabled=false;b.onclick=()=>{
+      if(i!==q.answer_idx){feedback(r.feedback+". "+r.practice,"calm");say(r.practice);return}
+      btns.forEach(x=>x.disabled=true);feedback(r.practice_done,"wave");say(r.practice_done);showNext()}});
   }catch{if(quiz===z)feedback("تعذّر إرسال الإجابة. حاول مرة أخرى.","think")}
   finally{z.busy=false}
 }

@@ -1,0 +1,362 @@
+[
+ {
+  "qid": "s1q1",
+  "story_id": "s1",
+  "type": "setting",
+  "question": "أين يذهب الطفل في الفسحة؟",
+  "options": [
+   "إلى المقصف",
+   "إلى الملعب",
+   "إلى المكتبة"
+  ],
+  "answer_idx": 0
+ },
+ {
+  "qid": "s1q2",
+  "story_id": "s1",
+  "type": "action",
+  "question": "ماذا يفعل الطفل وهو ينتظر دوره؟",
+  "options": [
+   "يركض",
+   "يعدّ الأرقام بهدوء",
+   "يأكل طعامه"
+  ],
+  "answer_idx": 1
+ },
+ {
+  "qid": "s1q3",
+  "story_id": "s1",
+  "type": "feeling",
+  "question": "بماذا يشعر الجميع عندما يقفون في الطابور؟",
+  "options": [
+   "بالتعب",
+   "بالخوف",
+   "بالراحة"
+  ],
+  "answer_idx": 2
+ },
+ {
+  "qid": "s1q4",
+  "story_id": "s1",
+  "type": "causal relationship",
+  "question": "لماذا يقف الأطفال في الطابور؟",
+  "options": [
+   "لشراء الطعام",
+   "لشرب الماء",
+   "للرياضة"
+  ],
+  "answer_idx": 0
+ },
+ {
+  "qid": "s1q5",
+  "story_id": "s1",
+  "type": "outcome resolution",
+  "question": "ماذا يحدث عندما ينتظر الجميع في الطابور؟",
+  "options": [
+   "تطول الفسحة",
+   "يأخذ الجميع طعامهم",
+   "يخرجون من المدرسة مبكرًا"
+  ],
+  "answer_idx": 1
+ },
+ {
+  "qid": "s2q1",
+  "story_id": "s2",
+  "type": "character",
+  "question": "مَن يفتح الباب للضيوف؟",
+  "options": [
+   "الأم",
+   "الجدة",
+   "الجار"
+  ],
+  "answer_idx": 0
+ },
+ {
+  "qid": "s2q2",
+  "story_id": "s2",
+  "type": "setting",
+  "question": "أين يقضي الضيوف وقتهم معنا؟",
+  "options": [
+   "في الحديقة",
+   "في المجلس",
+   "في المطبخ"
+  ],
+  "answer_idx": 1
+ },
+ {
+  "qid": "s2q3",
+  "story_id": "s2",
+  "type": "feeling",
+  "question": "بماذا يشعر الأب والأم عندما يسلّم الطفل على الضيوف؟",
+  "options": [
+   "بالقلق",
+   "بالدهشة",
+   "بالفخر"
+  ],
+  "answer_idx": 2
+ },
+ {
+  "qid": "s2q4",
+  "story_id": "s2",
+  "type": "action",
+  "question": "ماذا يقول الطفل للضيوف؟",
+  "options": [
+   "السلام عليكم",
+   "صباح الخير",
+   "إلى اللقاء"
+  ],
+  "answer_idx": 0
+ },
+ {
+  "qid": "s2q5",
+  "story_id": "s2",
+  "type": "causal relationship",
+  "question": "ماذا يجعل الجميع سعداء عندما يأتي الضيوف؟",
+  "options": [
+   "إغلاق الباب",
+   "استقبال الضيوف بلطف",
+   "البقاء في الغرفة"
+  ],
+  "answer_idx": 1
+ },
+ {
+  "qid": "s3q1",
+  "story_id": "s3",
+  "type": "setting",
+  "question": "أين يجلس الطفل في السيارة؟",
+  "options": [
+   "في الخلف في مقعده",
+   "في الأمام بجانب السائق",
+   "في حضن أمه"
+  ],
+  "answer_idx": 0
+ },
+ {
+  "qid": "s3q2",
+  "story_id": "s3",
+  "type": "action",
+  "question": "متى يربط الطفل الحزام؟",
+  "options": [
+   "بعد الرحلة",
+   "عند النزول",
+   "قبل أن تتحرك السيارة"
+  ],
+  "answer_idx": 2
+ },
+ {
+  "qid": "s3q3",
+  "story_id": "s3",
+  "type": "character",
+  "question": "مَن يساعد الطفل في ربط الحزام؟",
+  "options": [
+   "صديقه",
+   "أبوه",
+   "أخوه الصغير"
+  ],
+  "answer_idx": 1
+ },
+ {
+  "qid": "s3q4",
+  "story_id": "s3",
+  "type": "causal relationship",
+  "question": "لماذا يربط الطفل الحزام؟",
+  "options": [
+   "ليحمي جسمه",
+   "لينام",
+   "ليلعب"
+  ],
+  "answer_idx": 0
+ },
+ {
+  "qid": "s3q5",
+  "story_id": "s3",
+  "type": "feeling",
+  "question": "كيف يقود الأب السيارة عندما يربط الجميع الحزام؟",
+  "options": [
+   "وهو خائف",
+   "وهو مستعجل",
+   "وهو مطمئن"
+  ],
+  "answer_idx": 2
+ },
+ {
+  "qid": "s4q1",
+  "story_id": "s4",
+  "type": "causal relationship",
+  "question": "لماذا يتكلم الناس بصوت عالٍ في المناسبة؟",
+  "options": [
+   "لأنهم فرحون",
+   "لأنهم غاضبون",
+   "لأنهم لا يسمعون"
+  ],
+  "answer_idx": 0
+ },
+ {
+  "qid": "s4q2",
+  "story_id": "s4",
+  "type": "action",
+  "question": "ماذا يفعل الطفل عندما يكون الصوت قويًا؟",
+  "options": [
+   "يصرخ",
+   "يلبس سماعات",
+   "يغطي وجهه"
+  ],
+  "answer_idx": 1
+ },
+ {
+  "qid": "s4q3",
+  "story_id": "s4",
+  "type": "character",
+  "question": "مَن يخبر الطفل عندما يريد مكانًا هادئًا؟",
+  "options": [
+   "ابن عمه",
+   "أحد الضيوف",
+   "أمه"
+  ],
+  "answer_idx": 2
+ },
+ {
+  "qid": "s4q4",
+  "story_id": "s4",
+  "type": "feeling",
+  "question": "كيف يشعر الطفل عندما يعرف ماذا يفعل؟",
+  "options": [
+   "بالأمان",
+   "بالحزن",
+   "بالملل"
+  ],
+  "answer_idx": 0
+ },
+ {
+  "qid": "s4q5",
+  "story_id": "s4",
+  "type": "outcome resolution",
+  "question": "كيف تساعد الأم طفلها عندما تكون الأصوات قوية؟",
+  "options": [
+   "تطلب منه أن يسكت",
+   "تساعده ليرتاح",
+   "تطلب منه أن يلعب"
+  ],
+  "answer_idx": 1
+ },
+ {
+  "qid": "s5q1",
+  "story_id": "s5",
+  "type": "setting",
+  "question": "أين يتعلم الطفل كل يوم؟",
+  "options": [
+   "في الملعب",
+   "في الحافلة",
+   "في الفصل"
+  ],
+  "answer_idx": 2
+ },
+ {
+  "qid": "s5q2",
+  "story_id": "s5",
+  "type": "action",
+  "question": "كيف يطلب الطفل المساعدة؟",
+  "options": [
+   "يرفع يده بهدوء",
+   "يذهب إلى المدير",
+   "يصرخ"
+  ],
+  "answer_idx": 0
+ },
+ {
+  "qid": "s5q3",
+  "story_id": "s5",
+  "type": "feeling",
+  "question": "ماذا يُسعد المعلمة؟",
+  "options": [
+   "أن ينتهي الدرس",
+   "أن يفهم الطلاب الدرس",
+   "أن يخرجوا إلى الساحة"
+  ],
+  "answer_idx": 1
+ },
+ {
+  "qid": "s5q4",
+  "story_id": "s5",
+  "type": "character",
+  "question": "مَن يشرح للطفل مرة أخرى؟",
+  "options": [
+   "زميله",
+   "الحارس",
+   "المعلمة"
+  ],
+  "answer_idx": 2
+ },
+ {
+  "qid": "s5q5",
+  "story_id": "s5",
+  "type": "outcome resolution",
+  "question": "ماذا يحدث عندما يطلب الطفل المساعدة؟",
+  "options": [
+   "يفهم الدرس",
+   "يصبح التمرين أصعب",
+   "يتأخر الطلاب"
+  ],
+  "answer_idx": 0
+ },
+ {
+  "qid": "s6q1",
+  "story_id": "s6",
+  "type": "action",
+  "question": "بأي قدم يدخل الطفل المسجد؟",
+  "options": [
+   "اليسرى",
+   "اليمنى",
+   "لا يهم"
+  ],
+  "answer_idx": 1
+ },
+ {
+  "qid": "s6q2",
+  "story_id": "s6",
+  "type": "causal relationship",
+  "question": "لماذا يخفض الطفل صوته في المسجد؟",
+  "options": [
+   "لأنه نعسان",
+   "لأنه خائف",
+   "ليبقى المسجد هادئًا"
+  ],
+  "answer_idx": 2
+ },
+ {
+  "qid": "s6q3",
+  "story_id": "s6",
+  "type": "feeling",
+  "question": "متى يفرح الأب بطفله في المسجد؟",
+  "options": [
+   "عندما يكون هادئًا ويتابع الإمام",
+   "عندما يتكلم بصوت عالٍ",
+   "عندما يخرج ليلعب أثناء الصلاة"
+  ],
+  "answer_idx": 0
+ },
+ {
+  "qid": "s6q4",
+  "story_id": "s6",
+  "type": "setting",
+  "question": "أين يضع الطفل حذاءه؟",
+  "options": [
+   "في حقيبته",
+   "في المكان المخصص",
+   "في وسط المسجد"
+  ],
+  "answer_idx": 1
+ },
+ {
+  "qid": "s6q5",
+  "story_id": "s6",
+  "type": "character",
+  "question": "مَن يتابع الطفل في الصلاة؟",
+  "options": [
+   "المؤذن",
+   "رجل في الخلف",
+   "الإمام"
+  ],
+  "answer_idx": 2
+ }
+]

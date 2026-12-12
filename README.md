@@ -22,7 +22,7 @@ Ruyah generates Arabic Social Stories in simplified Modern Standard Arabic with 
 | `data/gemini_predictions.csv` | Saved Gemini predictions for answer understanding |
 | `data/image_prompts.md` | Illustration prompt for every picture-book page |
 | `results/` | Tables, figures, and `summary.json` |
-| `app/` | Flask web prototype (`app.py`, `templates/index.html`, illustrations in `static/img/`, narration in `static/audio/`; pages without a picture or audio fall back to the star mascot and the browser's speech synthesis) |
+| `app/` | Flask web prototype (`app.py`, `templates/index.html`, illustrations in `static/img/`, Gemini narration experiment in `static/audio/`; the prototype speaks everything with the browser's speech synthesis so the child hears one voice, and pages without a picture show the star mascot) |
 | `paper/` | Paper source (ACL template). Compile `main.tex` with XeLaTeX (on Overleaf: Menu → Compiler → XeLaTeX) |
 
 ## Run the web prototype

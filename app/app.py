@@ -98,9 +98,13 @@ def understand(answer, q):
         return method_simple(answer, q["options"])
     return method_tfidf(answer, q["options"])
 
-FEEDBACK = {"correct": "أحسنت! إجابتك صحيحة.",
+# Pre-written feedback. Correct: descriptive praise that names the answer. Wrong: the correct answer is modelled,
+# then the child taps it (active response) and hears short praise.
+FEEDBACK = {"correct": "أحسنت! «{answer}» هي الإجابة الصحيحة.",
             "wrong": "شكرًا على إجابتك. الإجابة الصحيحة: {answer}",
-            "unclear": "لم أفهم إجابتك. يمكنك أن تحاول مرة أخرى أو تضغط على إجابة."}
+            "unclear": "لم أفهم إجابتك. يمكنك أن تحاول مرة أخرى أو تضغط على إجابة.",
+            "practice": "اضغط على الإجابة الصحيحة.",
+            "practice_done": "أحسنت!"}
 
 app = Flask(__name__)
 
@@ -131,7 +135,8 @@ def answer():
         return jsonify(error="invalid option"), 400
     status = "unclear" if idx == -1 else ("correct" if idx == q["answer_idx"] else "wrong")
     text = FEEDBACK[status].format(answer=q["options"][q["answer_idx"]])
-    return jsonify(status=status, chosen=idx, feedback=text, method=METHOD)
+    return jsonify(status=status, chosen=idx, feedback=text, method=METHOD,
+                   practice=FEEDBACK["practice"] if status == "wrong" else None, practice_done=FEEDBACK["practice_done"])
 
 if __name__ == "__main__":
     app.run(host=os.getenv("RUYAH_HOST", "127.0.0.1"), port=int(os.getenv("PORT", "5000")))
