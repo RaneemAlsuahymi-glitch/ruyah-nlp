@@ -31,11 +31,15 @@ def question_text(q):
 
 def speech_texts(stories, questions):
     """Every sentence the app can say, in the exact form the page passes to say()."""
-    texts = [p for s in stories for p in s["pages"]]
-    for q in questions:
-        right = q["options"][q["answer_idx"]]
-        texts += [question_text(q),
-                  FEEDBACK["correct"].format(answer=right),
-                  FEEDBACK["wrong"].format(answer=right) + ". " + FEEDBACK["practice"]]
-    texts += [FEEDBACK["unclear"], FEEDBACK["practice"], FEEDBACK["practice_done"], STORY_DONE]
+    # story by story (pages, then its questions and feedback), so a partial recording covers whole stories first
+    texts = []
+    for s in stories:
+        texts += s["pages"]
+        for q in [q for q in questions if q["story_id"] == s["id"]]:
+            right = q["options"][q["answer_idx"]]
+            texts += [question_text(q),
+                      FEEDBACK["correct"].format(answer=right),
+                      FEEDBACK["wrong"].format(answer=right) + ". " + FEEDBACK["practice"]]
+        if s is stories[0]:
+            texts += [FEEDBACK["unclear"], FEEDBACK["practice"], FEEDBACK["practice_done"], STORY_DONE]
     return list(dict.fromkeys(t.strip() for t in texts))

@@ -8,10 +8,13 @@
  "n_test_msa": 77,
  "n_test_dialect": 91,
  "tfidf_threshold": 0.1,
+ "tfidf_variants_threshold": 0.175,
  "selected_method": "Gemini",
+ "fallback_method": "TF-IDF + variants",
  "dev_macro_F1": {
   "Simple matching": 0.404,
   "TF-IDF": 0.783,
+  "TF-IDF + variants": 0.889,
   "Gemini": 1.0
  },
  "dev_answer_ids": [
@@ -93,6 +96,13 @@
    "macro_F1": 0.734,
    "macro_F1_msa": 0.771,
    "macro_F1_dialect": 0.685
+  },
+  {
+   "method": "TF-IDF + variants",
+   "accuracy": 0.911,
+   "macro_F1": 0.902,
+   "macro_F1_msa": 0.914,
+   "macro_F1_dialect": 0.893
   },
   {
    "method": "Gemini",

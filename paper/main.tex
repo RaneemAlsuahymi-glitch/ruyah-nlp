@@ -29,8 +29,8 @@
 \begin{abstract}
 Social Stories help autistic children understand social situations, but experts write them under strict criteria, and culturally grounded Arabic material is scarce.
 We present Ruyah, a system that generates Arabic Social Stories in simplified Modern Standard Arabic (MSA), asks multiple-choice comprehension questions about them, and understands the child's spoken answer.
-We adapt the criteria-guided prompting of SS-GEN to Arabic with Gemini, generate questions with few-shot prompting based on the FairytaleQA question types, and compare three methods that map a spoken answer to an option: simple matching, TF-IDF similarity, and Gemini.
-On \NTest{} held-out simulated answers in MSA and Saudi dialect, \BestMethod{} reached the highest macro-F1 (\BestFone{}), compared with \SimpleFone{} for the simple-matching baseline.
+We adapt the criteria-guided prompting of SS-GEN to Arabic with Gemini, generate questions with few-shot prompting based on the FairytaleQA question types, and compare four methods that map a spoken answer to an option: simple matching, TF-IDF similarity, TF-IDF with option variants written by Gemini, and Gemini.
+On \NTest{} held-out simulated answers in MSA and Saudi dialect, \BestMethod{} reached the highest macro-F1 (\BestFone{}), compared with \SimpleFone{} for the simple-matching baseline; adding option variants raised TF-IDF from 0.73 to 0.90 without calling an LLM at answer time.
 Before revision, the generated stories scored \StorySC{}/5 on structural clarity, \StoryDescPct{}\% met the descriptive-orientation criterion, and \QAcceptPct{}\% of the generated questions were acceptable.
 \end{abstract}
 
@@ -55,7 +55,7 @@ For questions, FairytaleQA \citep{xu2022fairytaleqa} defines narrative question 
 \paragraph{Contributions.}
 (1) We adapt the criteria-guided prompting of SS-GEN to simplified MSA and Arab settings.
 (2) We generate multiple-choice comprehension questions for these stories using the FairytaleQA question types.
-(3) We compare three simple methods for understanding the child's spoken answer on a labeled set of simulated answers in MSA and Saudi dialect.
+(3) We compare four methods for understanding the child's spoken answer on a labeled set of simulated answers in MSA and Saudi dialect.
 (4) We release our data, our ratings, a step-by-step notebook, and a working web prototype.
 
 \section{Data Collection and Exploration}
@@ -98,7 +98,7 @@ Figure~\ref{fig:pipeline} shows how the components fit together. All text genera
 \node[box=green!10, below=0.75cm of rev2] (book) {Narrated\\picture book};
 \node[box=green!10, left=of book] (child) {Child answers by\\tapping or speaking};
 \node[box=green!10, left=of child] (asr) {Speech recognition\\(Web Speech API)};
-\node[box=blue!8, left=of asr, text width=2.7cm] (und) {(3) Answer understanding: matching / TF-IDF / Gemini};
+\node[box=blue!8, left=of asr, text width=2.7cm] (und) {(3) Answer understanding: matching / TF-IDF / variants / Gemini};
 \node[box=green!10, left=of und] (fb) {Pre-written,\\reviewed\\feedback};
 \draw[arr] (sit) -- (story); \draw[arr] (story) -- (rev1); \draw[arr] (rev1) -- (q); \draw[arr] (q) -- (rev2);
 \draw[arr] (rev2) -- (book); \draw[arr] (book) -- (child); \draw[arr] (child) -- (asr); \draw[arr] (asr) -- (und); \draw[arr] (und) -- (fb);
@@ -119,12 +119,13 @@ We wrote the examples about a situation outside our set (visiting the dentist); 
 Each method maps the transcribed answer to one of the three options or to ``unclear'':
 (a) \emph{simple matching} (baseline) returns an option if the normalized answer equals it or one contains the other;
 (b) \emph{TF-IDF} computes the cosine similarity of character 2--4-grams between the answer and each option and returns the best option if its score reaches a threshold;
-(c) \emph{Gemini} receives the question, the options, and the answer and returns an option number or 0 for ``unclear'' (temperature 0).
-We use 20\% of the answers (stratified by label) as a dev set, only to tune the TF-IDF threshold (\Threshold{}), and the remaining 80\% (\NTest{} answers) as the test set; the TF-IDF vocabulary is fitted on the options and the dev answers only.
+(c) \emph{Gemini} receives the question, the options, and the answer and returns an option number or 0 for ``unclear'' (temperature 0);
+(d) \emph{TF-IDF + variants}: because children rarely repeat an option word for word, Gemini wrote once, from the question and options only (never the answers), five other ways a Saudi child might say each option in MSA or dialect (e.g., \mbox{\ar{للمقصف}}, \mbox{\ar{يشتري من المقصف}} for \mbox{\ar{إلى المقصف}}); the answer is compared with each option and its variants, and the highest similarity is used, with its own threshold.
+We use 20\% of the answers (stratified by label) as a dev set, only to tune the TF-IDF thresholds (\Threshold{} and 0.175) and to choose the prototype's method, and the remaining 80\% (\NTest{} answers) as the test set; the TF-IDF vocabularies are fitted on the options (and variants) and the dev answers only.
 
 \paragraph{Prototype.}
-A Flask web application shows each story as a three-page picture book with illustrations made with a free image-generation tool (a cover and three page pictures for every story) and spoken text. We generated narration with Gemini text-to-speech, but the free tier covered only 12 of the 18 pages and none of the questions or feedback, so the prototype uses the browser's speech synthesis for all speech, giving the child one consistent voice.
-On each visit the child answers three of the story's five questions, chosen at random so that later visits show different questions, by tapping or by speaking (Web Speech API); the answer is mapped with the method that reached the highest macro-F1 on the development split (\SelectedMethod{}; TF-IDF when no API key is set), and the child hears only pre-written feedback: a correct answer is praised by naming it, and after a wrong answer the correct one is modelled and the child taps it before moving on, an error-correction pattern used with autistic learners.
+A Flask web application shows each story as a three-page picture book with illustrations made with a free image-generation tool (a cover and three page pictures for every story) and one voice for everything it says (pages, questions, and feedback; 112 sentences), recorded with Gemini text-to-speech (voice \emph{Leda}). The free tier allows 10 recordings a day, so at submission only part of the sentences were recorded; the rest use the browser's speech synthesis until the recording is completed.
+On each visit the child answers three of the story's five questions, chosen at random so that later visits show different questions, by tapping or by speaking (Web Speech API); the answer is mapped with the method that reached the highest macro-F1 on the development split (\SelectedMethod{}; TF-IDF + variants when no API key is set), and the child hears only pre-written feedback: a correct answer is praised by naming it, and after a wrong answer the correct one is modelled and the child taps it before moving on, an error-correction pattern used with autistic learners.
 
 \paragraph{Evaluation.}
 Stories are rated with the SS-GEN quality assessment checklist \citep{feng2025ssgen}: structural clarity as four 1--5 items (a clear structure, and the links between introduction, body, and conclusion), averaged; descriptive orientation as one yes/no item (at least twice as many descriptive as coaching sentences); and situational safety as five yes/no items (no second person, no first person for negative behavior, a positive and patient tone, accurate expression, and exact vocabulary), where a story is qualified only if all are yes. We also check whether each story fits Arab culture \citep{boukhalfa2025crafting}.
@@ -134,13 +135,13 @@ Answer understanding is measured with accuracy and macro-F1 over the four classe
 
 \section{Results and Comparison}
 \paragraph{Answer understanding.}
-Table~\ref{tab:main} compares the three methods on the same test set with the same metrics, and Figure~\ref{fig:confusion} shows their confusion matrices.
+Table~\ref{tab:main} compares the four methods on the same test set with the same metrics, and Figure~\ref{fig:confusion} shows their confusion matrices.
 \MainFinding{}
 
 \begin{table}[t]
 \centering
 \small
-\setlength{\tabcolsep}{3.6pt}
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lcccc}
 \toprule
  & & & \multicolumn{2}{c}{Macro-F1 by variety} \\
@@ -156,8 +157,8 @@ Method & Acc. & Macro-F1 & MSA & Dialect \\
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.82\textwidth]{figures/fig_confusion.png}
-\caption{Confusion matrices of the three methods on the test set (rows: true label; columns: predicted label).}
+\includegraphics[width=0.5\textwidth]{figures/fig_confusion.png}
+\caption{Confusion matrices of the four methods on the test set (rows: true label; columns: predicted label).}
 \label{fig:confusion}
 \end{figure*}
 
