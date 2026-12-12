@@ -2,7 +2,7 @@
 
 CS 463 – Natural Language Processing, Taibah University · Raneem Alsuhaymi, Hanaa Alsehli
 
-Ruyah generates Arabic Social Stories in simplified Modern Standard Arabic with Gemini, generates multiple-choice comprehension questions about them, and understands the child's spoken answer. We compare three methods for the last task: simple matching (baseline), TF-IDF similarity, and Gemini. A web prototype shows each story as a narrated picture book and asks its questions.
+Ruyah generates Arabic Social Stories in simplified Modern Standard Arabic with Gemini, generates multiple-choice comprehension questions about them, and understands the child's spoken answer. We compare four methods for the last task: simple matching (baseline), TF-IDF similarity, Gemini, and TF-IDF with a few other ways of saying each option (written by Gemini). A web prototype shows each story as a narrated picture book, with one calm voice for everything it says, and asks its questions.
 
 ## Reproduce our results in Google Colab
 1. Open `Ruyah_tutorial.ipynb` in Colab (**File → Open notebook → GitHub**, paste this repository's link).
@@ -22,7 +22,7 @@ Ruyah generates Arabic Social Stories in simplified Modern Standard Arabic with 
 | `data/gemini_predictions.csv` | Saved Gemini predictions for answer understanding |
 | `data/image_prompts.md` | Illustration prompt for every picture-book page |
 | `results/` | Tables, figures, and `summary.json` |
-| `app/` | Flask web prototype (`app.py`, `templates/index.html`, illustrations in `static/img/`, Gemini narration experiment in `static/audio/`; the prototype speaks everything with the browser's speech synthesis so the child hears one voice, and pages without a picture show the star mascot) |
+| `app/` | Flask web prototype (`app.py`, `templates/index.html`, illustrations in `static/img/`, one recorded voice for everything the app says in `static/audio/voice/`, texts in `speech.py`; pages without a picture show the star mascot) |
 | `paper/` | Paper source (ACL template). Compile `main.tex` with XeLaTeX (on Overleaf: Menu → Compiler → XeLaTeX) |
 
 ## Run the web prototype

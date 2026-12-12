@@ -158,7 +158,7 @@ nav svg{width:22px;height:22px}
 </nav>
 <script>
 const stories={{ stories|tojson }}, questions={{ questions|tojson }};
-const coverRaw={{ covers|tojson }}, pageImages={{ page_images|tojson }}, audio={{ audio|tojson }}, stars={{ stars|tojson }};
+const coverRaw={{ covers|tojson }}, pageImages={{ page_images|tojson }}, voice={{ voice|tojson }}, stars={{ stars|tojson }};
 const covers=Object.fromEntries(Object.entries(coverRaw).map(([k,v])=>[k,v||stars.calm]));   // a story without a cover shows the star
 const settingNames={school:"المدرسة",home:"البيت",family:"العائلة",mosque:"المسجد"};
 const settingInfo={school:"مواقف من يومك في المدرسة",home:"مواقف من يومك في البيت",family:"مواقف من يومك مع العائلة",mosque:"مواقف من يومك في المسجد"};
@@ -179,22 +179,24 @@ const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
 
-/* sound: one voice for the whole app (the browser's speech synthesis), so the child always hears the same voice */
+/* sound: one recorded voice for everything the app says (clips from notebook Part D1); the browser's voice only if a clip is missing */
 function stopSound(){
   if(player){player.pause();player=null}
   if("speechSynthesis" in window)speechSynthesis.cancel();
   if(recognition){try{recognition.abort()}catch{}recognition=null}
   document.querySelectorAll(".listen.playing").forEach(b=>b.classList.remove("playing"));
 }
-function say(text){
-  stopSound();if(!("speechSynthesis" in window))return;
-  const u=new SpeechSynthesisUtterance(text);u.lang="ar-SA";u.rate=.85;speechSynthesis.speak(u);
+function say(text,btn){
+  stopSound();text=String(text).trim();
+  const done=()=>{if(btn)btn.classList.remove("playing")};
+  if(btn)btn.classList.add("playing");
+  const synth=()=>{if(!("speechSynthesis" in window)){done();return}
+    const u=new SpeechSynthesisUtterance(text);u.lang="ar-SA";u.rate=.85;u.onend=done;speechSynthesis.speak(u)};
+  if(voice[text]){const p=new Audio(voice[text]);player=p;p.onended=done;
+    p.play().catch(()=>{if(player===p){player=null;synth()}});return}   // a clip that cannot play: browser voice
+  synth();
 }
-function narrate(storyId,page,text,btn){
-  say(text);
-  if(btn&&"speechSynthesis" in window){btn.classList.add("playing");
-    const t=setInterval(()=>{if(!speechSynthesis.speaking){btn.classList.remove("playing");clearInterval(t)}},300)}
-}
+function narrate(storyId,page,text,btn){say(text,btn)}
 
 function render(html,tab){
   stopSound();root.innerHTML=html;window.scrollTo(0,0);
@@ -352,7 +354,7 @@ function showQuestion(){
   q.options.forEach((o,i)=>{const b=document.createElement("button");b.textContent=o;b.onclick=()=>submit(q,{idx:i});box.append(b)});
   root.querySelector("#hear").onclick=()=>say(q.question+". "+q.options.join("، "));
   if(canSpeak)root.querySelector("#mic").onclick=()=>listen(q);
-  say(q.question);
+  say(q.question+". "+q.options.join("، "));      // the question is always read with its options
 }
 function feedback(text,pose){root.querySelector("#fb").innerHTML=`<img src="${safe(stars[pose])}" alt=""><span>${safe(text)}</span>`}
 function listen(q){

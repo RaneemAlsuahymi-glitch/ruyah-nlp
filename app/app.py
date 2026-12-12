@@ -6,7 +6,8 @@ Run from the repository folder:
 then open http://127.0.0.1:5000 in Google Chrome.
 
 - Stories and questions: data/stories.json and data/questions.json (the reviewed data from the notebook).
-- Narration: app/static/audio/<story>_p<page>.wav (Gemini TTS, notebook Part D1); pages without audio use the browser's voice.
+- Speech: one voice for everything the app says (app/static/audio/voice/*.mp3, recorded in notebook Part D1 from the texts in
+  app/speech.py); a sentence without a clip uses the browser's voice.
 - Illustrations: app/static/img/<story>.jpg (cover) and app/static/img/<story>_page_<0-2>.jpg; a page without a picture shows the cover.
 - The child's spoken answer is mapped to an option with the method selected in the notebook (results/summary.json).
   The Gemini method needs the GEMINI_API_KEY environment variable and uses TF-IDF if the key is missing.
@@ -17,6 +18,7 @@ from pathlib import Path
 import numpy as np
 from flask import Flask, jsonify, request, render_template, url_for
 from sklearn.feature_extraction.text import TfidfVectorizer
+from speech import FEEDBACK, speech_texts, clip_name
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = Path(__file__).resolve().parent / "static"
@@ -30,7 +32,11 @@ for s in stories:                     # same page split as the notebook (3 nearl
 _summary_path = ROOT / "results/summary.json"
 _summary = json.load(open(_summary_path, encoding="utf-8")) if _summary_path.exists() else {}
 THRESHOLD = _summary.get("tfidf_threshold", 0.25)
+THRESHOLD_V = _summary.get("tfidf_variants_threshold", THRESHOLD)
 METHOD = _summary.get("selected_method", "TF-IDF")
+FALLBACK = _summary.get("fallback_method", "TF-IDF")      # best method on dev that needs no API key
+_var_path = ROOT / "data/option_variants.json"
+VARIANTS = json.load(open(_var_path, encoding="utf-8")) if _var_path.exists() else {}
 MODEL = _summary.get("model", "gemini-3.8-flash")
 
 # same normalization as the notebook (CAMeL Tools if installed, otherwise the same rules with a regex)
@@ -56,6 +62,10 @@ if _dev_ids and (ROOT / "data/answers.csv").exists():
         _dev_texts = [r["answer"] for r in csv.DictReader(f) if r["answer_id"] in _dev_ids]
 vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4)).fit(
     [normalize(o) for q in questions for o in q["options"]] + [normalize(a) for a in _dev_texts])
+# TF-IDF + variants: its own vocabulary (options + their variants + dev answers), as in the notebook
+vec_v = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4)).fit(
+    [normalize(o) for q in questions for o in q["options"]]
+    + [normalize(v) for q in questions for vs in VARIANTS.get(q["qid"], []) for v in vs] + [normalize(a) for a in _dev_texts])
 
 def method_simple(answer, options):
     n = normalize(answer)
@@ -68,6 +78,12 @@ def method_simple(answer, options):
 def method_tfidf(answer, options):
     sims = (vec.transform([normalize(o) for o in options]) @ vec.transform([normalize(answer)]).T).toarray().ravel()
     return int(sims.argmax()) if sims.max() >= THRESHOLD else -1
+
+def method_tfidf_variants(answer, q):
+    a = vec_v.transform([normalize(answer)])
+    groups = VARIANTS.get(q["qid"], [[] for _ in q["options"]])
+    sims = [max((vec_v.transform([normalize(t) for t in [o] + list(g)]) @ a.T).toarray().ravel()) for o, g in zip(q["options"], groups)]
+    return int(np.argmax(sims)) if max(sims) >= THRESHOLD_V else -1
 
 def method_gemini(answer, q):
     key = os.environ.get("GEMINI_API_KEY")
@@ -90,21 +106,18 @@ def understand(answer, q):
     """Returns the option index (0-2), or -1 if the answer is unclear."""
     if not normalize(answer):
         return -1
-    if METHOD == "Gemini":
+    method = METHOD
+    if method == "Gemini":
         g = method_gemini(answer, q)
         if g is not None:
             return g
-    if METHOD == "Simple matching":
+        method = FALLBACK                       # no API key or no connection
+    if method == "Simple matching":
         return method_simple(answer, q["options"])
+    if method == "TF-IDF + variants" and VARIANTS:
+        return method_tfidf_variants(answer, q)
     return method_tfidf(answer, q["options"])
 
-# Pre-written feedback. Correct: descriptive praise that names the answer. Wrong: the correct answer is modelled,
-# then the child taps it (active response) and hears short praise.
-FEEDBACK = {"correct": "أحسنت! «{answer}» هي الإجابة الصحيحة.",
-            "wrong": "شكرًا على إجابتك. الإجابة الصحيحة: {answer}",
-            "unclear": "لم أفهم إجابتك. يمكنك أن تحاول مرة أخرى أو تضغط على إجابة.",
-            "practice": "اضغط على الإجابة الصحيحة.",
-            "practice_done": "أحسنت!"}
 
 app = Flask(__name__)
 
@@ -115,10 +128,10 @@ def static_url(rel):
 def index():
     covers = {s["id"]: static_url(f'img/{s["id"]}.jpg') for s in stories}
     page_images = {s["id"]: [static_url(f'img/{s["id"]}_page_{i}.jpg') for i in range(len(s["pages"]))] for s in stories}
-    audio = {s["id"]: [static_url(f'audio/{s["id"]}_p{i}.wav') for i in range(len(s["pages"]))] for s in stories}
+    voice = {t: u for t in speech_texts(stories, questions) if (u := static_url("audio/voice/" + clip_name(t)))}
     stars = {k: static_url(f"img/star_{k}.png") for k in ["main", "wave", "think", "calm"]}
     return render_template("index.html", stories=stories, questions=questions, covers=covers,
-                           page_images=page_images, audio=audio, stars=stars)
+                           page_images=page_images, voice=voice, stars=stars)
 
 @app.route("/api/answer", methods=["POST"])
 def answer():
