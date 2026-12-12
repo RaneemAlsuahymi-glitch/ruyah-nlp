@@ -36,7 +36,8 @@ names = [("sc_mean_1_5", "Stories: structural clarity (1--5)", "{:.1f}"),
          ("plausible_distractors_%", "Questions: plausible distractors (\\%)", "{:.0f}"),
          ("acceptable_%", "Questions: acceptable, all four (\\%)", "{:.0f}")]
 m("QualityTableRows", "\n".join(f"{lab} & {fmt.format(q[k])} \\\\" for k, lab, fmt in names))
-m("KappaTableRows", "\n".join(f"{r['item'].replace('structural clarity (1-5, weighted)', 'clarity (weighted)')} & {r['n']} & {f2(r['kappa'])} & {r['agreement_%']:.0f} \\\\" for r in S["kappa"]))
+m("KappaNote", " $^\\dagger$The second member rated the first five stories with an earlier four-item checklist (clarity 1--5, descriptive, safe, cultural fit); the first member's SS-GEN ratings are summarised the same way (rounded mean of the clarity items; safe when all situational-safety items are yes)." if S.get("story_checklist_rater2") == "earlier" else "")
+m("KappaTableRows", "\n".join(f"{r['item'].replace('structural clarity (1-5, weighted)', 'clarity (weighted)').replace(' (earlier checklist, weighted)', ' (weighted)$^\\dagger$').replace(' (earlier checklist)', '$^\\dagger$')} & {r['n']} & {f2(r['kappa'])} & {r['agreement_%']:.0f} \\\\" for r in S["kappa"]))
 
 findings = ROOT / "paper/findings.tex"
 if not findings.exists():
