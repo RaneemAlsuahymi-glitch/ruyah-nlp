@@ -87,23 +87,8 @@ Figure~\ref{fig:pipeline} shows how the components fit together. All text genera
 
 \begin{figure*}[t]
 \centering
-\begin{tikzpicture}[
-  box/.style={draw, rounded corners, align=center, font=\small, minimum height=1.1cm, text width=2.05cm, fill=#1},
-  box/.default=white, arr/.style={-{Latex[length=2mm]}, thick}, node distance=0.36cm]
-\node[box=blue!8] (sit) {Social situation\\(\NStories{} Arab settings)};
-\node[box=blue!8, right=of sit] (story) {(1) Story\\generation:\\Gemini + criteria};
-\node[box=orange!15, right=of story] (rev1) {Review:\\rate and revise\\stories};
-\node[box=blue!8, right=of rev1] (q) {(2) Question\\generation:\\Gemini, few-shot};
-\node[box=orange!15, right=of q] (rev2) {Review:\\rate and revise\\questions};
-\node[box=green!10, below=0.75cm of rev2] (book) {Narrated\\picture book};
-\node[box=green!10, left=of book] (child) {Child answers by\\tapping or speaking};
-\node[box=green!10, left=of child] (asr) {Speech recognition\\(Web Speech API)};
-\node[box=blue!8, left=of asr, text width=2.7cm] (und) {(3) Answer understanding: matching / TF-IDF / variants / Gemini};
-\node[box=green!10, left=of und] (fb) {Pre-written,\\reviewed\\feedback};
-\draw[arr] (sit) -- (story); \draw[arr] (story) -- (rev1); \draw[arr] (rev1) -- (q); \draw[arr] (q) -- (rev2);
-\draw[arr] (rev2) -- (book); \draw[arr] (book) -- (child); \draw[arr] (child) -- (asr); \draw[arr] (asr) -- (und); \draw[arr] (und) -- (fb);
-\end{tikzpicture}
-\caption{Ruyah. Blue: the three NLP tasks; orange: human review by our team; green: the web prototype used by the child with a parent.}
+\includegraphics[width=0.94\textwidth]{figures/fig_pipeline.png}
+\caption{Ruyah. (A) Preparing the stories; (B) reading with a parent. Blue: the three NLP tasks; orange: review by our team; green: the web prototype. A tapped answer goes straight to the feedback; a spoken answer is first mapped to an option.}
 \label{fig:pipeline}
 \end{figure*}
 
@@ -124,7 +109,7 @@ Each method maps the transcribed answer to one of the three options or to ``uncl
 We use 20\% of the answers (stratified by label) as a dev set, only to tune the TF-IDF thresholds (\Threshold{} and 0.175) and to choose the prototype's method, and the remaining 80\% (\NTest{} answers) as the test set; the TF-IDF vocabularies are fitted on the options (and variants) and the dev answers only.
 
 \paragraph{Prototype.}
-A Flask web application shows each story as a three-page picture book with illustrations made with a free image-generation tool (a cover and three page pictures for every story) and one voice for everything it says (pages, questions, and feedback; 112 sentences), recorded with Gemini text-to-speech (voice \emph{Leda}). The free tier allows 10 recordings a day, so at submission only part of the sentences were recorded; the rest use the browser's speech synthesis until the recording is completed.
+A Flask web application shows each story as a three-page picture book with illustrations made with a free image-generation tool (a cover and three page pictures for every story) and one voice for everything it says (pages, questions, and feedback; 112 sentences), recorded with Gemini text-to-speech (voice \emph{Leda}). Because the free tier allows only 10 recordings a day, each story and its questions and feedback were recorded in one request, and the recording was cut into the 112 sentence clips by aligning a Whisper transcript \citep{radford2023whisper} with the known sentences; the browser's speech synthesis is used only if a clip is missing.
 On each visit the child answers three of the story's five questions, chosen at random so that later visits show different questions, by tapping or by speaking (Web Speech API); the answer is mapped with the method that reached the highest macro-F1 on the development split (\SelectedMethod{}; TF-IDF + variants when no API key is set), and the child hears only pre-written feedback: a correct answer is praised by naming it, and after a wrong answer the correct one is modelled and the child taps it before moving on, an error-correction pattern used with autistic learners.
 
 \paragraph{Evaluation.}
