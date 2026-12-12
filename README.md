@@ -23,7 +23,7 @@ Ruyah generates Arabic Social Stories in simplified Modern Standard Arabic with 
 | `data/image_prompts.md` | Illustration prompt for every picture-book page |
 | `results/` | Tables, figures, and `summary.json` |
 | `app/` | Flask web prototype (`app.py`, `templates/index.html`, illustrations in `static/img/`, recorded voice clips in `static/audio/voice/` for the sentences in `speech.py`: Gemini voice Leda: one recording per story in `static/audio/batch/`, cut into the 112 sentence clips in notebook Part D1b; any sentence without a clip is read by the browser's speech synthesis) |
-| `paper/` | Paper source (ACL template). Compile `main.tex` with XeLaTeX (on Overleaf: Menu → Compiler → XeLaTeX) |
+| `paper/` | Paper source (ICML 2026 template) and the compiled `Ruyah_paper.pdf`. Compile `main.tex` with XeLaTeX (on Overleaf: Menu → Compiler → XeLaTeX) |
 
 ## Run the web prototype
 ```
