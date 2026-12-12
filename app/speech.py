@@ -9,6 +9,7 @@ ENGINE = "gemini"                 # "gemini": Gemini text-to-speech (voice below
 GEMINI_VOICE = "Leda"             # one calm voice for the whole app (chosen by the team)
 VOICE = "ar-SA-ZariyahNeural"     # used only when ENGINE == "edge"
 RATE = "-12%"
+BATCH = True                      # True: one Gemini recording per story (6 requests), cut by hand into clips (see README)
 
 # Pre-written feedback. Correct: descriptive praise that names the answer. Wrong: the correct answer is modelled,
 # then the child taps it (active response) and hears short praise.
@@ -43,3 +44,12 @@ def speech_texts(stories, questions):
         if s is stories[0]:
             texts += [FEEDBACK["unclear"], FEEDBACK["practice"], FEEDBACK["practice_done"], STORY_DONE]
     return list(dict.fromkeys(t.strip() for t in texts))
+
+
+def speech_groups(stories, questions):
+    """The sentences of speech_texts(), grouped by story, in the same order (for one recording per story)."""
+    texts, groups, k = speech_texts(stories, questions), [], 0
+    for s in stories:
+        n = len(s["pages"]) + 3 * sum(q["story_id"] == s["id"] for q in questions) + (4 if s is stories[0] else 0)
+        groups.append((s["id"], texts[k:k + n])); k += n
+    return groups
