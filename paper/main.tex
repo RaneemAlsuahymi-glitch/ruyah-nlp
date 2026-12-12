@@ -1,30 +1,51 @@
-% Ruyah – CS 463 final project paper (ACL template).
-% Overleaf: upload this folder, set Menu > Compiler > XeLaTeX, and compile main.tex.
-% The numbers come from results/summary.json:  python paper/make_results_tex.py  (writes results_macros.tex and copies the figures).
-\documentclass[11pt]{article}
-\usepackage[final]{acl}
+% Ruyah - CS 463 final project paper (ICML 2026 template).
+% Compile with XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX), then BibTeX, then XeLaTeX twice.
+\documentclass{article}
 \usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[preprint]{icml2026}
+\makeatletter
+\renewcommand{\ICML@preprint}{\textit{CS 463 Natural Language Processing, final project, Taibah University, 2026.}}
+\renewcommand{\Notice@String}{\ICML@preprint}
+\makeatother
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\printAffiliationsAndNotice}{{\bf AUTHORERR: Missing \textbackslash{}icmlcorrespondingauthor.}}{}{}{\PackageWarning{ruyah}{patch failed}}
+\makeatother
 \usepackage[english,bidi=default]{babel}
 \babelfont{rm}{TeX Gyre Termes}
 \babelprovide[import]{arabic}
-\babelfont[*arabic]{rm}{Noto Sans Arabic}
-\usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
+\babelfont[*arabic]{rm}[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold]{NotoSansArabic}
+\usepackage{amsmath}
 
 \input{results_macros}
 
 \newcommand{\ar}[1]{\foreignlanguage{arabic}{#1}}
 
-\title{Ruyah: Interactive Arabic Social Stories for Autistic Children}
-
-\author{Raneem Alsuhaymi \and Hanaa Alsehli \\
-  College of Computer Science and Engineering, Taibah University \\
-  CS 463 -- Natural Language Processing}
+\icmltitlerunning{Ruyah: Interactive Arabic Social Stories}
 
 \begin{document}
-\maketitle
+
+\twocolumn[
+  \icmltitle{Ruyah: Interactive Arabic Social Stories for Autistic Children}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Raneem Alsuhaymi}{tu}
+    \icmlauthor{Hanaa Alsehli}{tu}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{tu}{College of Computer Science and Engineering, Taibah University, Medina, Saudi Arabia}
+
+  \icmlkeywords{Social Stories, Arabic NLP, Autism, Question Generation, Answer Understanding}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+\makeatletter\gdef\@icmltitlerunning{Ruyah: Interactive Arabic Social Stories for Autistic Children}\makeatother
 
 \begin{abstract}
 Social Stories help autistic children understand social situations, but experts write them under strict criteria, and culturally grounded Arabic material is scarce.
@@ -125,8 +146,8 @@ Table~\ref{tab:main} compares the four methods on the same test set with the sam
 
 \begin{table}[t]
 \centering
-\small
-\setlength{\tabcolsep}{3pt}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{lcccc}
 \toprule
  & & & \multicolumn{2}{c}{Macro-F1 by variety} \\
@@ -200,5 +221,6 @@ The data are small (\NStories{} stories, \NQuestions{} questions, and \NAnswers{
 We plan a pilot with specialists and parents that uses real, consented recordings of children's answers, to evaluate speech recognition and answer understanding together.
 
 \bibliography{refs}
+\bibliographystyle{icml2026}
 
 \end{document}
